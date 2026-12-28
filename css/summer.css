@@ -1,0 +1,135 @@
+/* The notebook starts with a painted horizon. Keep all four subject anchors intact. */
+.coast.home{--tint:#b94b13;--rule:#18456b33;--table-width:min(86%,1260px)}
+.bar .site-links{gap:clamp(20px,2.5vw,42px)}
+#departure .bar nav>*,.sky .bar nav>*{white-space:nowrap}
+.study-strip{
+ display:grid;align-items:center;position:relative;isolation:isolate;
+ min-height:clamp(204px,16vw,300px);
+ color:var(--ink);overflow:hidden
+}
+.study-strip::before,.study-strip::after{
+ content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;
+}
+.study-strip::before{
+ background:url(../assets/summer-coast.webp) center 74% / cover no-repeat;
+ mask-image:linear-gradient(transparent,black 13%,black 71%,transparent);
+}
+.study-strip::after{
+ background:linear-gradient(95deg,#fffcf4eb 1%,#fffaf1df 18%,#fffdf6ad 34%,#fffdf600 60%);
+ mask-image:linear-gradient(black 70%,transparent)
+}
+.study-strip .inner{padding-block:24px 32px}
+.study-strip .label{display:flex;align-items:center;gap:12px}
+.study-strip .label{color:var(--sketch-ink);font:600 14px/1.5 var(--sans);letter-spacing:.1em}
+.study-strip .label:before{content:'';width:22px;height:3px;background:var(--spot-citrus);transform:rotate(-4deg)}
+.study-strip i{font:600 23px/1 Script,cursive;color:var(--tint);letter-spacing:.015em;transform:rotate(-4deg)}
+.study-strip strong{margin:.4em 0 .28em;display:flex;align-items:center;gap:.36em;font:700 clamp(26px,2.23vw,39px)/1.55 var(--serif);letter-spacing:.03em}
+.study-strip .icon{width:1em;height:1em;color:var(--blue-mid);transition:translate .25s}
+.study-strip:is(:hover,:focus-visible) .icon{translate:6px;color:var(--tint)}
+.strip-sub{font-size:14px;color:#315573;letter-spacing:.06em}
+.study-strip:focus-visible{outline-offset:-6px}
+.coast .notebook-head{
+ padding:clamp(12px,1.35vw,26px) 0 12px;flex-direction:row;align-items:center;
+ gap:10px
+}
+.notebook-head .masthead-tag{gap:10px}
+.notebook-head .masthead-tag>div{display:flex;align-items:baseline;gap:18px}
+.notebook-head .kicker{font:600 20px/1 Script,cursive;letter-spacing:.02em;color:var(--blue-mid)}
+.notebook-head .citrus-mark{width:32px;height:32px}
+.notebook-head .masthead-tag strong{margin:0}
+.coast .journal-link{gap:6px;background:none;padding:3px 0;min-height:44px;box-shadow:none;border:0}
+.coast .journal-link::before{display:none}
+.coast .journal-sketch{width:32px;height:28px;margin:0}
+.coast .journal-title{font-size:15px;letter-spacing:.03em;gap:4px}
+.coast .journal-title .icon{height:13px;width:13px}
+.coast .subjects-frame{border-bottom:1px solid var(--rule-strong)}
+.coast .subjects{position:relative}
+.coast .subjects a{
+ padding:19px clamp(16px,1.8vw,30px) 14px;gap:4px;text-align:center;align-items:center;
+}
+.coast .subjects a:is([aria-current],:hover,:focus-visible){
+ background:linear-gradient(180deg,#deeffa63 0%,#f9f5e952 66%,#fce3ca66)
+}
+.coast .plate-top{width:100%;line-height:1}
+.coast .plate-count{border:none;background:transparent;padding-inline:0;font-weight:500;font-size:12px}
+.coast .plate-count.has-notes{font-weight:600}
+.coast .plate-count.has-notes:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--spot-citrus);vertical-align:.19em;margin-right:5px}
+.summer-plate{
+ width:clamp(128px,14.5vw,217px);max-width:100%;height:auto;overflow:visible;
+ margin:1px auto 8px;transition:transform .36s cubic-bezier(.23,1,.38,1);
+}
+.coast .category{font-size:clamp(23px,1.95vw,30px);justify-content:center}
+.coast .category i{font-weight:600}
+.coast .subjects a:is(:hover,:focus-visible) .summer-plate{transform:translateY(-3px) rotate(-1.3deg)}
+.coast .subjects .brush-line{margin-top:3px;width:62%}
+.flight-thread{position:absolute;width:100%;height:clamp(72px,8vw,120px);top:calc(20px + 1.8vw);stroke:var(--blue-mid);stroke-dasharray:4 5;stroke-linecap:round;fill:none;opacity:.52;pointer-events:none}
+.flight-thread path{vector-effect:non-scaling-stroke}
+.coast .shelf{margin-top:clamp(34px,3.5vw,56px)}
+.coast .shelf header{border-top:none;padding:0 0 14px}
+.coast .shelf .paper{padding-block:30px}
+.coast .shelf .paper h3{font-size:clamp(22px,1.85vw,29px)}
+.coast .shelf .jumps{background:#f0eadc66;border-left:1px dashed var(--rule)}
+.coast .shelf header :is(.showall,.search-btn){border:0;background:none;padding-inline:6px;min-height:44px}
+.coast .shelf .search-btn{padding-right:0}
+.coast .empty-card{border:0;background:transparent;padding:0 0 22px;gap:18px;flex-direction:row;align-items:center;margin-bottom:20px;border-bottom:1px dashed var(--rule)}
+.coast .empty-card svg{width:84px;flex-shrink:0;transform:rotate(-5deg)}
+.coast .tailpiece{margin-top:36px}
+@media (max-width:1000px){
+ .bar .site-links{gap:16px}
+ .bar{gap:16px}
+ .bar .site-links>*{font-size:14px;letter-spacing:.04em}
+ .coast .subjects a{padding-inline:10px}
+ .coast .category{gap:5px}
+ .study-strip:after{background:linear-gradient(95deg,#fffaf1ec 5%,#fffaf1bf 36%,transparent 74%)}
+}
+@media(max-width:850px){
+ .coast .bar nav{display:none}
+ .coast .bar .signature{margin-right:auto}
+ .coast .bar .menu{display:grid}
+ .coast .bar{gap:10px}
+}
+@media(max-width:760px){
+ .study-strip{min-height:clamp(145px,33vw,185px)}
+ .study-strip::before{background-position:72% 70%;background-size:cover}
+ .study-strip::after{background:linear-gradient(96deg,#fffaf1f5,#fffaf1c4 43%,transparent 76%)}
+ .study-strip .inner{padding-block:20px 26px;width:89%}
+ .study-strip .label,.strip-sub{font-size:12px;letter-spacing:.03em}
+ .study-strip .label{gap:7px}
+ .study-strip i{font-size:18px}
+ .study-strip .label:before{width:15px;height:2px}
+ .study-strip strong{font-size:clamp(18px,4.8vw,26px);gap:.05em;letter-spacing:0}
+ .coast .notebook-head{padding:4px 0 7px}
+ .notebook-head .masthead-tag{gap:6px}
+ .notebook-head .masthead-tag .kicker{display:none}
+ .notebook-head .masthead-tag strong{font-size:16px;letter-spacing:.03em}
+ .notebook-head .citrus-mark{width:25px;height:25px}
+ .coast .journal-title{font-size:13px}
+ .coast .journal-link{gap:3px}
+ .coast .journal-sketch{width:25px;height:24px}
+ .coast .subjects a{padding:11px 12px 7px;gap:3px}
+ .coast .plate-count{font-size:11px}
+ .coast .plate-no{font-size:18px}
+ .summer-plate{width:clamp(117px,32vw,165px);margin:0 auto 2px}
+ .coast .subjects .brush-line{height:6px;margin:0;width:72%}
+ .coast .category{font-size:clamp(20px,5.3vw,24px)}
+ .coast .subjects .what{font-size:clamp(11px,3.1vw,13px)}
+ .flight-thread{display:none}
+ .coast .subjects a:nth-child(odd)::after{content:'';position:absolute;left:86%;width:28%;top:31%;height:10%;border-top:1px dashed #26689e8c;border-radius:50%;transform:rotate(12deg);pointer-events:none}
+ .coast .subjects a:nth-child(3)::after{transform:rotate(-12deg)}
+ .coast .shelf{margin-top:24px}
+ .coast .shelf .paper{padding-block:19px}
+ .coast .shelf .paper h3{font-size:clamp(19px,5.3vw,23px)}
+ .coast .shelf header{padding:0 0 6px;gap:7px}
+ .coast .shelf header :is(.showall,.search-btn){padding:0 3px}
+ .coast .search-btn{white-space:nowrap}
+ .coast .empty-card{gap:10px;padding:0 0 15px;margin-bottom:12px}
+ .coast .empty-card svg{width:62px}
+ .coast .empty-card p{font-size:14px}
+ .coast .empty-sub{font-size:12px}
+ .coast .tailpiece{margin-top:22px}
+}
+@media(max-width:370px){
+ .coast .subjects a{padding-inline:7px}
+ .coast .shelf header{gap:3px}
+ .coast .shelf h2{gap:4px;font-size:17px}
+}

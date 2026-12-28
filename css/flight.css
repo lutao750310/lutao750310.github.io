@@ -1,0 +1,62 @@
+/* Layout windows onto the unchanged 3840 × 2160 artwork. */
+#departure{height:max(610px,100svh,48vw);isolation:isolate;position:relative;overflow:hidden;color:white;background:#2b73ae}
+.panorama{display:flex;align-items:end;position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none}
+.panorama::-webkit-scrollbar{display:none}
+.panorama:focus-visible{outline-offset:-4px}
+.canvas{flex:none;position:relative;width:max(100%,min(149svh,298vw));aspect-ratio:16/9;pointer-events:none}
+.canvas img{width:100%;height:auto}
+.clear-sky{position:absolute;inset:9% 34% 65% 37%;background-image:url(../assets/trip.png);background-size:345% 384.6154%;background-position:15% 12.16216%;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 92%,transparent),linear-gradient(transparent,#000 12%,#000 97%,transparent);mask-composite:intersect}
+#departure .bar{padding-block:clamp(18px,3.15svh,42px);text-shadow:0 1px 10px #0a497866}
+.sky-title{position:absolute;left:50%;top:22.5%;transform:translate(-50%,-50%);width:min(600px,91vw);text-align:center;pointer-events:none;mix-blend-mode:screen}
+.sky-title h1{margin:0 auto;line-height:1}
+/* Original two Chinese lines and English lettering, from (1520,245) to (2464,749). */
+.display-title{display:block;margin:auto;aspect-ratio:944/504;width:min(26vw,42svh,585px);background:url(../assets/trip.png) 52.4862% 14.7947%/406.7797% auto no-repeat;filter:grayscale(1) brightness(.74) contrast(3.8)}
+.bottom-line{display:flex;justify-content:center;align-items:end;position:absolute;bottom:0;width:100%;padding:6.5svh var(--gutter) clamp(26px,3.8svh,48px);background:linear-gradient(transparent,#0828446b 78%,#07223a8c);pointer-events:none;z-index:2}
+.bottom-line>*{pointer-events:auto;display:inline-flex;align-items:center;gap:11px;text-shadow:0 1px 8px #0d3252;min-height:42px;font-size:14px;letter-spacing:.16em}
+.bottom-line .icon{width:17px;height:17px;filter:drop-shadow(0 1px 4px #163a54)}
+.bottom-line .depart{position:relative;font-size:15.5px;letter-spacing:.2em;font-weight:500;padding:6px 4px 10px;gap:12px;transition:color .25s}
+.bottom-line .depart:hover{color:#ffe1be}
+.depart-chalk{position:absolute;left:0;right:0;bottom:2px;width:100%;height:7px;opacity:.78;transition:opacity .25s,transform .25s}
+.depart:hover .depart-chalk{opacity:1;transform:scaleX(1.03)}
+.bottom-line .depart .icon{transition:transform .25s}
+.depart:hover .icon{transform:translateY(4px)}
+.paper-edge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(20px,2vw,32px);z-index:3;pointer-events:none;display:block}
+#poster{background:transparent;color:white;width:min(96vw,148svh);max-height:95svh;padding:0;border:0;box-shadow:none}
+#poster::backdrop{background:#041523ea}
+#poster .close{position:fixed;top:1.5svh;right:2vw;display:grid;place-items:center;border-radius:50%;background:#143b5cba;color:white}
+#poster img{max-height:82svh;object-fit:contain;width:100%}
+#poster figcaption{text-align:center;line-height:2;font-size:14px;padding:14px 0}
+#poster figcaption a{text-decoration:underline;text-underline-offset:.3em}
+.pan-control{position:absolute;bottom:max(86px,9.6%);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:12px;letter-spacing:.14em;color:white;text-shadow:0 1px 3px #124575,0 1px 7px #124575;z-index:2}
+.pan-control button{display:grid;place-items:center;width:44px;height:44px}
+.pan-control .icon{width:18px;filter:drop-shadow(0px 0 4px #124575)}
+@media(min-aspect-ratio:185/100){
+ .sky-title{top:22%}.display-title{width:37svh}
+}
+@media(max-aspect-ratio:135/100){
+ .sky-title{top:25%}.display-title{width:min(41vw,42svh)}
+ .panorama{cursor:grab}.panorama.dragging{cursor:grabbing}
+}
+@media(max-width:720px) and (orientation:portrait){
+ #departure{height:max(568px,100svh)}
+ #departure .bar{padding-block:15px}
+ .sky-title{top:26%}.display-title{width:min(73vw,39svh)}
+ .canvas{width:min(143svh,280vw)}
+ .bottom-line{padding-bottom:max(22px,env(safe-area-inset-bottom));padding-top:11svh}
+ .bottom-line>*{font-size:12px;gap:6px;letter-spacing:.1em}
+ .bottom-line .depart{font-size:14px;gap:7px;padding:5px 2px 9px}
+ .bottom-line .icon{width:16px}
+ .paper-edge{height:18px}
+ .pan-control{bottom:max(72px,9.4%);text-shadow:0 1px 4px #143b5c,0 0 8px #143b5c}
+ #poster figcaption{font-size:12px}
+}
+@media(max-height:580px) and (orientation:landscape){
+ #departure{height:max(380px,100svh,49vw)}
+ #departure .bar{padding-block:6px}
+ .sky-title{top:23%}.display-title{width:39svh}
+ .bottom-line{padding-bottom:12px}
+ .bottom-line>*,.bottom-line .depart{font-size:13px}
+}
+.pan-control button:disabled{opacity:.3;cursor:default}
+.show-poster{text-decoration:underline;text-underline-offset:.2em}
+@media(max-height:430px){.pan-control{bottom:48px}}

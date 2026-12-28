@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="canonical" href="https://suancheng.si/first-note.html">
+<meta name="description" content="第一次把域名和网页连起来，顺便弄懂以后该去哪里更新笔记。">
+<meta name="referrer" content="no-referrer">
+<title>域名买好了，网页放在哪儿？ · 一颗酸橙</title>
+<link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+<link rel="stylesheet" href="./css/common.css">
+<link rel="stylesheet" href="./css/search.css">
+<link rel="stylesheet" href="./css/reader.css"><script src="./js/prefs.js"></script>
+<script src="./js/search.js" defer></script>
+<script src="./js/site.js" defer></script></head>
+<body class="coast reader " data-version="coast"><svg class="ink-defs" width="0" height="0" aria-hidden="true" focusable="false">
+ <defs>
+  <filter id="pencil-tooth" x="-8%" y="-8%" width="116%" height="116%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="2" seed="7" result="grain"/>
+   <feDisplacementMap in="SourceGraphic" in2="grain" scale="0.95" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+ </defs>
+</svg><div id="start"></div><div class="readline"></div><header class="readbar"><a class="return" href="./index.html#notes"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> 返回目录</a><a class="signature" href="./index.html" aria-label="一颗酸橙，返回首页"><svg viewBox="0 0 60 52" aria-hidden="true" fill="none" class="fruit" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 31C8 15 17 10 26 11C35 8 48 12 48 27C48 42 38 48 28 48C17 48 12 40 10 31" fill="#FF832B"/>
+<path d="M28 10Q32 0 47 2Q42 13 28 10M27 10Q26 4 21 3Q18 8 27 10" fill="currentColor"/>
+<path d="M9.5 26C-1 34 0 39 8 39Q26 38 45 26C59 17 60 12 47 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+<path d="m18 19-2 4M48 35l1 2 3 1-3 1-1 3-1-3-3-1 3-1z" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span>Suancheng</span></a><div class="tools"><button class="iconbtn" data-open="search" aria-label="搜索文章" title="搜索文章（/）"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg></button><button class="iconbtn" id="type" title="调整字号" aria-label="调整字号">Aa</button><button class="iconbtn" id="light" aria-label="切换深浅模式" title="切换深浅模式"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a9.3 9.3 0 0 1-11-11A9.3 9.3 0 1 0 21 14Z"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button></div></header>
+
+ <main class="reading">
+ <article class="copy">
+ <header><p class="byline"><span>编程　/　建站手记</span><time>2026.12.24</time> 约 1 分钟<svg class="postmark" viewBox="0 0 142 49" fill="none" aria-hidden="true">
+ <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+  <g stroke-width="1.4" opacity=".75" transform="rotate(-9 90 25)">
+   <path d="M3 17C24 10 29 28 50 20S74 19 85 21M7 24C29 17 32 35 52 27S75 26 84 28M12 31C34 24 36 42 55 34S72 33 82 35"/>
+   <path d="M85 9C99 0 117 9 118 23S104 47 91 43C81 40 77 34 78 22C79 17 81 13 85 9Z" fill="var(--sheet)"/>
+   <circle cx="98" cy="24.8" r="16.5" stroke-dasharray="2 3"/>
+  </g>
+  <path d="M81 33L94 29L99 38L127 6Z" class="wash-citrus"/>
+  <path d="M76 24L127 6L95 30L99 38L90 28Z" fill="var(--sheet)" stroke-width="1.8"/>
+  <path d="M76 24L127 6L90 28Z" class="wash-sky" stroke-width="1.4"/>
+  <path d="M94 27L127 6L99 38L95 30L88 34Z" fill="var(--spot-citrus)" stroke-width="1.6"/>
+  <path d="M131 23L132 27L136 28L132 29L131 33L130 29L126 28L130 27Z" class="line-citrus" stroke-width="1.4"/>
+ </g>
+</svg></p><h1>域名买好了，<wbr>网页放在哪儿？</h1><details class="shorttoc"><summary>本文目录</summary><nav><a href="#s1"><span aria-hidden="true">01</span>网址和文件各放一处</a><a href="#s2"><span aria-hidden="true">02</span>下一篇笔记怎么发</a><a href="#s3"><span aria-hidden="true">03</span>下次遇到打不开的情况</a></nav></details></header>
+ <aside class="note-update"><time datetime="2026-12-26">12 月 26 日补记</time>域名仍在 Spaceship 续费，解析已迁至 Cloudflare。<a class="study-link" href="./learn.html?from=coast#s4">看迁移过程 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5m-12 0h12v12"/></svg></a></aside><p>输入 <code>suancheng.si</code> 的时候，浏览器怎么知道该去哪儿取网页？</p>
+<h2 id="s1">网址和文件各放一处</h2>
+<p>在 Spaceship 管理域名，里面的 DNS 记录告诉浏览器去哪儿找网站。网页放在 GitHub Pages 上。以后想换一个地方放网页，可以保留这个域名。</p>
+<h2 id="s2">下一篇笔记怎么发</h2>
+<ol>
+<li>在仓库里新建一个以 <code>.md</code> 结尾的文件。</li>
+<li>复制这篇笔记开头的两行短横线及其间的内容，换掉标题、日期、分类和摘要。</li>
+<li>写下正文，保存这次修改。等网页重新生成，首页就会多一条笔记。</li>
+</ol>
+<p>只改文章时，不用再碰域名设置。</p>
+<h2 id="s3">下次遇到打不开的情况</h2>
+<p>先看 GitHub 的部署记录。网页已经发布成功，但域名仍然打不开时，再检查解析记录和 HTTPS 证书。</p>
+<div class="fin" aria-hidden="true"><svg class="fin-sketch hand-sketch" viewBox="0 0 108 28" fill="none" aria-hidden="true">
+ <circle class="spot-citrus" cx="54" cy="14.5" r="5.2" opacity=".85"/>
+ <path class="line-fine" d="M8 15.2C22 14.4 34 14.6 43 14.8M65 14.8C74 14.6 86 14.4 100 15.2" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity=".55"/>
+ <path class="line-ink" d="M54 9.2C57 9.1 59.4 11.5 59.3 14.5C59.2 17.5 56.8 19.8 53.8 19.8C50.8 19.8 48.6 17.4 48.7 14.4C48.8 11.4 51.1 9.3 54 9.2Z" stroke="currentColor" stroke-width="1.45"/>
+ <path class="line-ink" d="M54 9C55 5.8 58 4.2 61.2 5C59.5 7.6 56.8 8.9 54 9Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+ <path class="line-citrus" d="M35 11.5L35.8 13.8L38 14.6L35.8 15.4L35 17.7L34.2 15.4L32 14.6L34.2 13.8Z" stroke-width="1.15" stroke-linejoin="round"/>
+ <path class="line-citrus" d="M73 11.5L73.8 13.8L76 14.6L73.8 15.4L73 17.7L72.2 15.4L70 14.6L72.2 13.8Z" stroke-width="1.15" stroke-linejoin="round"/>
+</svg></div><a class="nextread" href="./learn.html?from=coast"><div><small>继续探索　/　建站学习 </small><strong>一座网站是怎样建起来的？</strong></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></article>
+ <nav class="end-nav" aria-label="读完本文"><a class="return" href="./index.html#notes"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> 返回目录</a><a href="#start">回到开头 ↑</a></nav>
+ <aside class="outline"><nav aria-label="本文目录"><small>本文目录</small><a href="#s1"><span aria-hidden="true">01</span>网址和文件各放一处</a><a href="#s2"><span aria-hidden="true">02</span>下一篇笔记怎么发</a><a href="#s3"><span aria-hidden="true">03</span>下次遇到打不开的情况</a></nav></aside>
+ </main><footer class="foot"><span>© 2026　Suancheng</span><div><button data-open="about">关于本站</button></div></footer><dialog id="search" aria-label="全文搜索"><button class="iconbtn close" aria-label="关闭" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 19 19M5 19 19 5"/></svg></button><form role="search"><label for="find">搜索手记与专题</label>
+ <div class="searchbox"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" maxlength="160" id="find" placeholder="试试「域名」或「DNSSEC」" /></div></form>
+ <div class="results-info" aria-live="polite"></div><div class="results"><a data-slug="first-note" href="./first-note.html?from=coast"><span><small>编程 / 建站手记</small>域名买好了，网页放在哪儿？</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5m-12 0h12v12"/></svg></a><a data-slug="_learn" href="./learn.html?from=coast"><span><small>建站学习</small>一座网站是怎样建起来的？</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5m-12 0h12v12"/></svg></a></div>
+ <div class="search-empty" hidden><svg class="citrus-guide" viewBox="0 0 112 112" fill="none" stroke="#163e60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <ellipse cx="51" cy="101" rx="42" ry="4" stroke="none" fill="#6e9aba" opacity=".25"/>
+  <path fill="#163e60" d="M37 83Q30 90 28 97Q34 103 45 90ZM66 89Q84 104 88 86Q83 81 75 84Z"/>
+  <path fill="#347daf" d="M29 48Q12 44 10 58L6 79Q5 89 20 90L37 89 42 51Z"/>
+  <path fill="#75b6d8" d="M9 63Q24 62 21 71L18 83H6ZM12 48Q13 40 22 41L39 45 35 59 17 57Q10 56 12 48Z"/>
+  <path stroke-width="2" d="M15 54q9-1 6-7-3-4-5 2M9 71h9"/>
+  <path fill="#fffdf5" d="M33 76Q25 72 14 78L22 82 16 88Q27 91 40 80Z"/>
+  <path fill="#ff903e" d="M80 68Q88 66 93 58Q100 51 102 61Q102 72 85 80Z"/>
+  <path fill="#ffca65" d="M52 25C72 21 91 33 92 56C94 79 83 91 60 92C37 96 21 82 22 61C22 40 35 28 52 25Z"/>
+  <path fill="#ff903e" stroke="none" d="M55 26C37 34 34 58 49 69Q65 83 90 61C90 81 76 91 55 91C15 93 12 36 55 26Z"/>
+  <path stroke="#fffdf5" stroke-width="4.4" d="M35 45Q38 37 45 35"/>
+  <path fill="#8bc980" d="M52 24Q33 23 29 7Q47 4 52 24Z"/>
+  <path fill="#58aa87" d="M53 24Q54 6 82 8Q76 24 53 24Z"/>
+  <path stroke-width="2.2" d="M53 27Q54 20 68 14M46 26Q51 29 58 26"/>
+  <path fill="#fffdf5" d="M24 67Q45 87 88 73Q84 87 54 87Q29 85 24 75Z"/>
+  <path stroke="#347daf" stroke-width="2" d="M33 77Q53 87 81 79"/>
+  <path fill="#ff903e" d="M29 66C38 58 48 64 47 75C46 86 31 81 27 75"/>
+  <ellipse cx="56" cy="53" rx="3.5" ry="5.4" fill="#163e60" stroke="none"/>
+  <ellipse cx="80" cy="50" rx="3.4" ry="5" fill="#163e60" stroke="none"/>
+  <circle cx="57" cy="51" r="1.2" stroke="none" fill="#fffdf5"/><circle cx="81" cy="48" r="1.2" stroke="none" fill="#fffdf5"/>
+  <path fill="#eb6428" d="M63 59 74 58Q72 69 67 65Z" stroke-width="2.2"/>
+  <path d="m48 61 5-1m29-2 4-1" stroke="#ef7544" stroke-width="4"/>
+  <circle cx="28" cy="56" r="1.3" stroke="none" fill="#eb6428"/><circle cx="32" cy="59" r="1.1" stroke="none" fill="#eb6428"/><circle cx="34" cy="54" r="1.2" stroke="none" fill="#eb6428"/>
+  <path transform="translate(97 32) scale(1.1)" fill="#ffca65" stroke="#eb6428" stroke-width="1.6" d="M0-7Q1-1 6 0Q1 1 0 7Q-1 1-6 0Q-1-1 0-7Z"/>
+</svg><p>换个短一点的关键词，或试试「建站」。</p></div></dialog>
+ <dialog id="about" aria-label="关于一颗酸橙"><button class="iconbtn close" aria-label="关闭" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 19 19M5 19 19 5"/></svg></button>
+ <div class="about-title"><svg class="citrus-guide" viewBox="0 0 112 112" fill="none" stroke="#163e60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <ellipse cx="51" cy="101" rx="42" ry="4" stroke="none" fill="#6e9aba" opacity=".25"/>
+  <path fill="#163e60" d="M37 83Q30 90 28 97Q34 103 45 90ZM66 89Q84 104 88 86Q83 81 75 84Z"/>
+  <path fill="#347daf" d="M29 48Q12 44 10 58L6 79Q5 89 20 90L37 89 42 51Z"/>
+  <path fill="#75b6d8" d="M9 63Q24 62 21 71L18 83H6ZM12 48Q13 40 22 41L39 45 35 59 17 57Q10 56 12 48Z"/>
+  <path stroke-width="2" d="M15 54q9-1 6-7-3-4-5 2M9 71h9"/>
+  <path fill="#fffdf5" d="M33 76Q25 72 14 78L22 82 16 88Q27 91 40 80Z"/>
+  <path fill="#ff903e" d="M80 68Q88 66 93 58Q100 51 102 61Q102 72 85 80Z"/>
+  <path fill="#ffca65" d="M52 25C72 21 91 33 92 56C94 79 83 91 60 92C37 96 21 82 22 61C22 40 35 28 52 25Z"/>
+  <path fill="#ff903e" stroke="none" d="M55 26C37 34 34 58 49 69Q65 83 90 61C90 81 76 91 55 91C15 93 12 36 55 26Z"/>
+  <path stroke="#fffdf5" stroke-width="4.4" d="M35 45Q38 37 45 35"/>
+  <path fill="#8bc980" d="M52 24Q33 23 29 7Q47 4 52 24Z"/>
+  <path fill="#58aa87" d="M53 24Q54 6 82 8Q76 24 53 24Z"/>
+  <path stroke-width="2.2" d="M53 27Q54 20 68 14M46 26Q51 29 58 26"/>
+  <path fill="#fffdf5" d="M24 67Q45 87 88 73Q84 87 54 87Q29 85 24 75Z"/>
+  <path stroke="#347daf" stroke-width="2" d="M33 77Q53 87 81 79"/>
+  <path fill="#ff903e" d="M29 66C38 58 48 64 47 75C46 86 31 81 27 75"/>
+  <ellipse cx="56" cy="53" rx="3.5" ry="5.4" fill="#163e60" stroke="none"/>
+  <ellipse cx="80" cy="50" rx="3.4" ry="5" fill="#163e60" stroke="none"/>
+  <circle cx="57" cy="51" r="1.2" stroke="none" fill="#fffdf5"/><circle cx="81" cy="48" r="1.2" stroke="none" fill="#fffdf5"/>
+  <path fill="#eb6428" d="M63 59 74 58Q72 69 67 65Z" stroke-width="2.2"/>
+  <path d="m48 61 5-1m29-2 4-1" stroke="#ef7544" stroke-width="4"/>
+  <circle cx="28" cy="56" r="1.3" stroke="none" fill="#eb6428"/><circle cx="32" cy="59" r="1.1" stroke="none" fill="#eb6428"/><circle cx="34" cy="54" r="1.2" stroke="none" fill="#eb6428"/>
+  <path transform="translate(97 32) scale(1.1)" fill="#ffca65" stroke="#eb6428" stroke-width="1.6" d="M0-7Q1-1 6 0Q1 1 0 7Q-1 1-6 0Q-1-1 0-7Z"/>
+</svg><div><h2>一颗酸橙</h2><span lang="en">Suancheng</span></div></div>
+ <p>我是 Suancheng，在这里整理医学影像和编程笔记，也给短篇故事、分镜和照片留了位置。</p>
+ <p>站名取自《明日方舟》的夏日故事《直到大地变成一颗酸橙》。</p>
+ <nav class="about-topics" aria-label="按主题阅读"><a href="./index.html#research">研究</a><a href="./index.html#code">编程</a><a href="./index.html#stories">故事</a><a href="./index.html#life">生活</a><a class="study-link" href="./learn.html?from=coast">建站学习</a></nav>
+ <details class="credits"><summary>影像与字体</summary><p>首页原画和题字出自《明日方舟》活动「直到大地变成一颗酸橙」，相关权利归原权利人所有。</p><p>专题与目录的海岸水彩由 OpenAI 图像工具生成。主题插图与酸橙旅人采用原创 SVG 矢量绘制。</p><p>排版采用开源字体，<a href="./fonts/credits.txt">查看字体说明</a>。</p></details>
+ </dialog>
+ <dialog id="menu" aria-label="菜单"><button class="iconbtn close" aria-label="关闭" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 19 19M5 19 19 5"/></svg></button><nav><a href="./index.html">首页</a><a href="./index.html#research">研究</a><a href="./index.html#code">编程</a><a href="./index.html#stories">故事</a><a href="./index.html#life">生活</a><a class="study-link" href="./learn.html?from=coast">建站学习</a><button data-open="about">关于</button><button data-open="search">搜索</button></nav></dialog></body></html>

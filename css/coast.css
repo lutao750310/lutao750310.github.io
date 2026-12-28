@@ -1,0 +1,123 @@
+@font-face{font-family:Note;src:url(../fonts/mashanzheng.woff2);font-display:swap}
+.sky{position:relative;isolation:isolate;overflow:hidden;height:100svh;min-height:610px;max-height:1280px;color:white;background:#23649e}
+.scenes,.scenes:after,.skyphoto{position:absolute;inset:0;height:100%;width:100%;z-index:-2}
+.skyphoto{object-fit:cover;object-position:49% center;opacity:1}
+.skyphoto:first-child{object-position:22% 46%;transform:scale(1.13);transform-origin:6% 10%;filter:saturate(1.3) brightness(1.16)}
+.scenes:after{content:'';z-index:-1;background:linear-gradient(90deg,#062f653d 0%,transparent 67%),linear-gradient(0deg,#0a2e535e,transparent 22%,transparent 80%,#0c346033)}
+.salute{left:max(9.2vw,calc(50% - 790px));top:46%;transform:translateY(-50%);position:absolute;text-shadow:0 2px 18px #06294830;z-index:1}
+.salute h1{font:400 clamp(92px,8vw,164px)/1.28 Note,var(--serif);margin:.05em 0 .15em -.08em;letter-spacing:.05em;transform:rotate(-3deg);transform-origin:left}
+.begin{display:inline-flex;gap:21px;align-items:center;font-size:15px;line-height:2;letter-spacing:.12em;margin-top:clamp(28px,4vh,48px);position:relative;font-weight:500}
+.begin:after{content:'';position:absolute;left:0;right:0;bottom:-7px;border-bottom:1.5px solid currentColor}
+.begin .icon{width:31px;height:27px;transition:translate .3s}
+.begin:hover .icon{translate:7px}
+@media(max-width:950px){.salute{left:7.5vw;top:43%}.salute h1{font-size:9.5vw}}
+@media(max-width:720px){
+ .sky{min-height:530px}.salute{top:35%;left:8.3%;width:88%}
+ .salute h1{font-size:clamp(60px,15.8vw,94px);letter-spacing:.016em;margin:.16em 0 .15em -.045em}
+ .begin{margin-top:22px;font-size:14px;gap:17px}
+ .scenes:after{background:linear-gradient(90deg,#0b2c5756,transparent 88%),linear-gradient(0deg,#0a244c78,transparent 24%)}
+ .skyphoto:first-child{object-position:34% 50%;transform:scale(1.02)}
+}
+@media(max-height:580px) and (orientation:landscape){.sky{min-height:360px}.salute{top:52%}.salute h1{font-size:12vh}.begin{font-size:13px;margin-top:12px}.bar{padding-block:8px}}
+
+/* Sunlit Cotton Sketchbook Canvas & Prussian Sea-Blue Ink */
+.coast.home,.journal{
+ --sheet:#faf7f0;
+ --paper-inset:#f2ede2;
+ --ink:#12324b;
+ --sketch-ink:#164369;
+ --blue-mid:#26689e;
+ --faint:#4d677c;
+ --rule:#18456b24;
+ --rule-strong:#163e61;
+ --tint:#cf5115;
+ --spot-citrus:#f17c2e;
+ --wash-sky:#d3e7f8;
+ --wash-citrus:#fde0c2;
+}
+.coast.home,.journal{
+ background-color:var(--sheet);
+ background-image:radial-gradient(#17446913 .85px,transparent .85px);
+ background-size:24px 24px;
+}
+
+.coast .library{padding-top:0;width:100%;min-height:0}
+.coast .shelf{width:min(86%,1260px);margin-top:clamp(42px,4.4vw,68px)}
+
+/* Editorial Threshold Masthead & Stitched Field-Journal Ticket */
+.notebook-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:24px;
+ padding:clamp(34px,3.8vw,54px) 0 clamp(20px,2.2vw,30px);
+}
+.masthead-tag{display:flex;align-items:center;gap:14px}
+.citrus-mark{width:38px;height:38px;flex:none;color:var(--sketch-ink)}
+.masthead-tag .kicker{display:block;font:500 11.5px/1.4 Grotesk,var(--mono);letter-spacing:.16em;color:var(--blue-mid)}
+.masthead-tag strong{display:block;font:700 clamp(17px,1.45vw,21px)/1.45 var(--serif);letter-spacing:.06em;color:var(--ink);margin-top:2px}
+
+.journal-link{
+ position:relative;
+ display:flex;
+ align-items:center;
+ gap:14px;
+ padding:10px 20px 10px 14px;
+ background:linear-gradient(135deg,#fffdf9,#f2f7fb);
+ border:1px solid #17436836;
+ box-shadow:3px 3px 0 #163e6112;
+ border-radius:2px;
+ transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.journal-link::before{
+ content:'';
+ position:absolute;
+ left:72px;
+ top:7px;
+ bottom:7px;
+ border-left:1px dashed #1743682e;
+}
+.journal-link:hover{
+ border-color:var(--tint);
+ transform:translateY(-1.5px);
+ box-shadow:4px 4px 0 #cf51151a;
+}
+.journal-sketch{width:50px;height:41px;flex:none;color:var(--sketch-ink);margin-right:6px}
+.journal-copy{display:grid;gap:2px}
+.journal-title{font:700 17.5px/1.35 var(--serif);letter-spacing:.05em;color:var(--ink);display:inline-flex;align-items:center;gap:7px;transition:color .2s}
+.journal-link:hover .journal-title{color:var(--tint)}
+.journal-title .icon{width:15px;height:15px;color:var(--tint);transition:translate .25s}
+.journal-link:hover .journal-title .icon{translate:2px -2px}
+.journal-copy .what{font-size:12.5px;color:var(--faint);letter-spacing:.03em}
+
+/* Panoramic Hand-Drawn Horizon Tailpiece */
+.tailpiece{
+ display:flex;
+ justify-content:center;
+ margin-top:clamp(44px,5.2vw,76px);
+ padding-top:8px;
+}
+.tailpiece-sketch{
+ width:min(100%,660px);
+ height:auto;
+ color:var(--sketch-ink);
+ opacity:.86;
+}
+
+@media(max-width:860px){
+ .notebook-head{flex-direction:column;align-items:stretch;gap:16px;padding-top:28px;padding-bottom:18px}
+ .journal-link{justify-content:flex-start}
+}
+@media(max-width:760px){
+ .coast .shelf,.notebook-head,.coast .subjects-frame,.tailpiece{width:89%}
+ .coast .shelf{margin-top:30px}
+ .citrus-mark{width:33px;height:33px}
+ .masthead-tag .kicker{font-size:10.5px;letter-spacing:.12em}
+ .journal-link{padding:9px 14px 9px 11px;gap:12px}
+ .journal-link::before{left:63px}
+ .journal-sketch{width:44px;height:36px;margin-right:4px}
+ .journal-title{font-size:16px}
+ .journal-copy .what{font-size:12px}
+ .tailpiece{margin-top:34px}
+}
+@media(min-width:721px) and (max-width:920px){.bar nav{gap:18px}.bar{gap:18px}.bar nav>*{font-size:14px}}

@@ -1,0 +1,58 @@
+#search {
+  --hit-bg: #ffe4a9;
+  --hit-ink: #532300;
+  background: var(--sheet);
+  color: var(--ink);
+  width: min(92vw, 620px);
+  max-height: min(86dvh, 750px);
+  padding: clamp(24px, 4vw, 46px);
+  padding-bottom: 18px;
+}
+#search[open] {display:flex;flex-direction:column}
+:root[data-light=night] #search, .orbit #search {
+  color-scheme: dark;
+  --hit-bg: #754112;
+  --hit-ink: #fff3cf;
+}
+#search label {margin:0 44px 16px 0}
+#search form {flex:none}
+#search .searchbox {border-color:var(--faint)}
+#search .searchbox:focus-within {border-color:var(--tint);box-shadow:0 1px var(--tint)}
+#search input {min-width:0;line-height:1.7}
+#search input::placeholder {color:var(--faint);opacity:1}
+#search :is(.results-info, small, .excerpt) {color:var(--faint);font-size:13px}
+#search .results-info {margin:16px 0 7px}
+#search .results {display:block;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#search .results a {border-color:var(--rule);padding:17px 8px;gap:14px;overflow-wrap:anywhere}
+#search .results a:last-child {border:0}
+#search .results a > span {min-width:0}
+#search .results .icon {width:18px}
+#search a:is(:hover,[aria-selected=true]), #search .close:hover {color:var(--tint)}
+#search a[aria-selected=true] {box-shadow:inset 3px 0 var(--tint);background:color-mix(in srgb,var(--tint) 6%,transparent)}
+#search .excerpt {display:block;margin-top:5px;line-height:1.8}
+#search mark {color:var(--hit-ink);background:var(--hit-bg)}
+@media (max-width:480px) {
+  #search {padding:21px 18px 14px}
+  #search label {font-size:22px;margin-bottom:10px}
+  #search .results a {padding-block:14px;gap:8px}
+}
+@media (max-height:430px) {
+  #search {padding-block:10px;max-height:94dvh}
+  #search label {position:absolute;clip-path:inset(50%)}
+  #search .searchbox {margin-right:44px}
+  #search .results-info {margin-block:6px}
+}
+#search .searchbox{border-color:var(--blue-mid);padding-block:8px 13px}
+#search .searchbox svg{color:var(--blue-mid)}
+#search .results a{padding:18px 10px;transition:background-color .18s}
+#search .results a span>span:not(.excerpt){font:600 1.06em/1.65 var(--serif)}
+#search .results a:hover{background:color-mix(in srgb,var(--blue-mid) 5%,transparent)}
+#search .results small{letter-spacing:.04em;color:var(--blue-mid)}
+#search .results a[data-slug="_learn"] small{color:var(--tint)}
+#search .search-empty{display:flex;align-items:center;gap:16px;padding:6px 0 15px}
+.search-empty .citrus-guide{width:68px;flex:none}
+.search-empty p{color:var(--faint);font-size:14px;line-height:1.7}
+@media(max-width:480px){
+ #search .results a{padding:14px 6px}
+ #search .results a span>span:not(.excerpt){font-size:1em}
+}

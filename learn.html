@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="canonical" href="https://suancheng.si/learn.html">
+<meta name="description" content="沿着一次真实的域名迁移，用六章笔记和两幅交互图了解网站、DNS 和 DNSSEC。">
+<meta name="referrer" content="no-referrer">
+<title>一座网站是怎样建起来的？ · 一颗酸橙</title>
+<link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+<link rel="stylesheet" href="./css/common.css">
+<link rel="stylesheet" href="./css/search.css">
+<link rel="stylesheet" href="./css/reader.css"><script src="./js/prefs.js"></script><link rel="stylesheet" href="./css/learn.css"><link rel="stylesheet" href="./css/lesson-figures.css"><script defer src="./js/lesson-figures.js"></script>
+<script src="./js/search.js" defer></script>
+<script src="./js/site.js" defer></script></head>
+<body class="coast reader learning" data-version="coast"><svg class="ink-defs" width="0" height="0" aria-hidden="true" focusable="false">
+ <defs>
+  <filter id="pencil-tooth" x="-8%" y="-8%" width="116%" height="116%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="2" seed="7" result="grain"/>
+   <feDisplacementMap in="SourceGraphic" in2="grain" scale="0.95" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+ </defs>
+</svg><div id="start"></div><div class="readline"></div><header class="readbar"><a class="return" href="./index.html#notes"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> 返回目录</a><a class="signature" href="./index.html" aria-label="一颗酸橙，返回首页"><svg viewBox="0 0 60 52" aria-hidden="true" fill="none" class="fruit" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 31C8 15 17 10 26 11C35 8 48 12 48 27C48 42 38 48 28 48C17 48 12 40 10 31" fill="#FF832B"/>
+<path d="M28 10Q32 0 47 2Q42 13 28 10M27 10Q26 4 21 3Q18 8 27 10" fill="currentColor"/>
+<path d="M9.5 26C-1 34 0 39 8 39Q26 38 45 26C59 17 60 12 47 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+<path d="m18 19-2 4M48 35l1 2 3 1-3 1-1 3-1-3-3-1 3-1z" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span>Suancheng</span></a><div class="tools"><button class="iconbtn" data-open="search" aria-label="搜索文章" title="搜索文章（/）"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg></button><button class="iconbtn" id="type" title="调整字号" aria-label="调整字号">Aa</button><button class="iconbtn" id="light" aria-label="切换深浅模式" title="切换深浅模式"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a9.3 9.3 0 0 1-11-11A9.3 9.3 0 1 0 21 14Z"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button></div></header>
+ <header class="lesson-cover"><div>
+ <p class="folio"><span>建站学习</span> <i lang="en">Field Notes</i></p>
+ <h1>一座网站<wbr>是怎样建起来的？</h1><p>跟着 suancheng.si，走一遍从注册域名到迁移 DNS 的过程。</p>
+ <nav aria-label="直达交互图"><a href="#lime-dns-map"><i>01</i> 网站访问路线 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v19m-7-7 7 7 7-7"/></svg></a><a href="#lime-dnssec-lesson"><i>02</i> 恢复验签 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v19m-7-7 7 7 7-7"/></svg></a></nav>
+ </div></header>
+ <main class="reading">
+ <article class="copy">
+ <details class="shorttoc"><summary>专题目录<span class="reading-position"></span></summary><nav><a href="#s1"><span aria-hidden="true">01</span>从一个网址开始</a><a href="#s2"><span aria-hidden="true">02</span>网页住在哪里</a><a href="#s3"><span aria-hidden="true">03</span>浏览器怎样找到这座网站</a><a href="#s4"><span aria-hidden="true">04</span>一次真实的 DNS 迁移</a><a href="#s5"><span aria-hidden="true">05</span>DNSSEC 为什么要等</a><a href="#s6"><span aria-hidden="true">06</span>从个人主页到私人手账</a></nav></details>
+ <section aria-labelledby="s1">
+ <h2 id="s1"><span aria-hidden="true">01</span>从一个网址开始</h2>
+ <p>在浏览器里输入 <code>https://suancheng.si/</code>，按下回车。首页出现之前，有三个问题要解决。这个名字归谁管理？去哪里找它的地址？谁把网页发给我？</p>
+    <p>2026 年 12 月 24 日，建站从注册域名开始。两天后，负责指路的服务商换了，网页却一直留在原处。要理解这次变化，先认识三位分工不同的参与者。</p>
+    <dl class="term-sheet"><div><dt>注册商</dt><dd><strong>Spaceship</strong> 办理域名注册和续费，也提供修改域名服务器的入口。</dd></div><div><dt>权威 DNS</dt><dd><strong>Cloudflare</strong> 在这次迁移后接手解析，负责给出这个域名的正式记录。</dd></div><div><dt>网页托管</dt><dd><strong>GitHub Pages</strong> 保存并提供公开网站的文件。浏览器收到文件后，把代码绘制成页面。</dd></div></dl>
+    <details class="recap"><summary>如果只是给主页换张图，要去哪里改？</summary><p>改网站项目里的图片和引用，重新生成并发布网页即可。只要托管地址没变，就可以保留原来的 DNS 设置。</p></details></section>
+<section aria-labelledby="s2">
+ <h2 id="s2"><span aria-hidden="true">02</span>网页住在哪里</h2>
+ <p>一篇手记最初只是一个 Markdown 文本文件。构建程序读出标题、日期和正文，生成 HTML 页面，同时更新文章目录和搜索索引。发布以后，访客拿到的就是这些文件。</p>
+    <ol class="web-layers"><li><b>HTML</b>把标题、段落和插图放到合适的位置。</li><li><b>CSS</b>决定纸张的颜色、字的大小，还有手机上一行容得下几栏。</li><li><b>JavaScript</b>响应你的动作，比如切换下文的场景、搜索文章、调整字号。</li></ol>
+    <p><strong>静态网页也可以互动。</strong> GitHub Pages 可以直接提供这三种文件。点一下本页的月亮，变化发生在浏览器里，服务器不用为你重写一份页面。</p>
+    <p>如果要在电脑上上传一篇私人周报，再用手机读取，就需要一个共同的数据来源。服务端要在发送内容之前确认身份和权限，还要负责保存报告。这部分工作可以交给自己的工作站或托管服务。</p>
+    <details class="recap"><summary>为什么只在页面上加一个密码框还不够？</summary><p>如果完整报告已经随网页发到了浏览器，隐藏它的界面也无法收回文件。私人内容应当留在受保护的存储里，验明身份和权限后才发送。</p></details></section>
+<section aria-labelledby="s3">
+ <h2 id="s3"><span aria-hidden="true">03</span>浏览器怎样找到这座网站</h2>
+ <p>浏览器需要一个可以连接的 IP 地址。DNS 负责把域名对应到所需的记录。通常先查本地缓存，缺少答案时，再由<strong>递归解析器</strong>替我们寻找。</p>
+    <p>缓存就是把刚查到的答案暂存一段时间，方便下次直接使用。假设一路都没有缓存，解析器先问根服务器在哪里查询 <code>.si</code>，再问 <code>.si</code> 由谁负责 <code>suancheng.si</code>，最后向那里的权威服务器询问地址。上一级指向下一级的这一步叫作<strong>委派</strong>。</p>
+    <p>迁移那天，要核对的除了指路的 NS，还有六条网站记录。下面列出了它们各自的用途。</p>
+    <dl class="term-sheet"><div><dt>NS</dt><dd>指定负责应答的域名服务器。更换这一组名字，会改变后续查询的去向。</dd></div><div><dt>A × 4</dt><dd>根域名对应四个 GitHub Pages 的 IPv4 地址。它们通向同一个站点。</dd></div><div><dt>CNAME × 1</dt><dd>让 www 这个名字指向另一个主机名，再沿着这个名字查询地址。浏览器地址栏的跳转由后续 HTTP 响应决定。</dd></div><div><dt>TXT × 1</dt><dd>存放一段文本。这里用于向 GitHub 证明域名控制权，示例省略验证值。</dd></div></dl>
+    <p>拿到地址之后，浏览器才和网站建立 HTTPS 连接，检查证书并通过加密的连接请求网页。下一张图里，<b class="dns-tone">蓝线表示查地址</b>，<b class="web-tone">橙线表示取网页</b>。</p>
+    <details class="recap"><summary>已经查到了 IP，为什么还可能打不开？</summary><p>地址只解决了去哪里找的问题。连接中断、证书不匹配，或服务器上没有对应的页面，都会影响接下来的访问。</p></details></section>
+<section aria-labelledby="s4">
+ <h2 id="s4"><span aria-hidden="true">04</span>一次真实的 DNS 迁移</h2>
+ <p>这次要把 DNS 管理从 Spaceship 迁到 Cloudflare，域名仍在原处续费，网页也继续留在 GitHub Pages。先用图里的「切换前」和「切换后」对照一下，看看哪条线改变了。</p><figure class="lesson-figure" id="lime-dns-map" data-prefix="lm" aria-labelledby="lm-heading">
+  <figcaption id="lm-heading">
+    <svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true">
+      <use href="#lm-slice" transform="translate(15 21) scale(.89)"/>
+      <path d="M17 9Q18 0 33 2Q30 12 17 9Z" fill="var(--leaf)"/>
+      <path d="M12 10Q16 5 29 4" stroke="var(--leaf)" fill="none"/>
+    </svg>
+    <span class="lesson-number">图 01</span>
+    <strong>suancheng.si 的访问路线</strong>
+  </figcaption>
+  <div class="lesson-scenes" role="group" aria-label="suancheng.si 的访问路线，切换场景">
+    <button type="button" data-scene="before" aria-pressed="true">切换前</button>
+    <button type="button" data-scene="test" aria-pressed="false">切换预检</button>
+    <button type="button" data-scene="next" aria-pressed="false">切换后</button>
+    <button type="button" data-scene="fault" aria-pressed="false">故障回放</button>
+    <button type="button" data-scene="journal" aria-pressed="false">未来手账</button>
+  </div>
+  <div class="compact-scenes">
+    <button type="button" data-move="-1" aria-label="上一个场景"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m16 5-7 7 7 7"/></svg></button>
+    <select aria-label="suancheng.si 的访问路线，切换场景">
+      <option value="before">1 / 5　切换前</option>
+    <option value="test">2 / 5　切换预检</option>
+    <option value="next">3 / 5　切换后</option>
+    <option value="fault">4 / 5　故障回放</option>
+    <option value="journal">5 / 5　未来手账</option>
+    </select>
+    <button type="button" data-move="1" aria-label="下一个场景"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 7 7-7 7"/></svg></button>
+  </div>
+  <svg class="lesson-art lm-art" width="100%" role="img" aria-labelledby="lm-title" aria-describedby="lm-desc">
+    <title id="lm-title">suancheng.si 的访问路线</title>
+    <desc id="lm-desc"></desc>
+    <defs>
+      <g id="lm-slice" stroke-linejoin="round">
+        <circle r="15" fill="var(--lime)" stroke="var(--leaf)" stroke-width="1.4"/>
+        <circle r="12" fill="var(--pulp)" stroke="var(--paper)" stroke-width="1.5"/>
+        <path d="M0-12V12M-12 0H12M-8.5-8.5L8.5 8.5M-8.5 8.5L8.5-8.5" stroke="var(--paper)" stroke-width="1.35"/>
+        <circle r="2" fill="var(--paper)"/>
+      </g>
+      <g id="lm-record">
+        <path d="M-51 19L19 36L50-4V0L19 40L-51 23Z" fill="var(--side)"/>
+        <path d="M-51 19L19 36L50-4L-19-21Z" fill="var(--paper)"/>
+        <path d="M-51 12L19 29L50-11V-7L19 33L-51 16Z" fill="var(--side)"/>
+        <path d="M-51 12L19 29L50-11L-19-28Z" fill="var(--paper)"/>
+        <g transform="matrix(1 .244 -.56 .708 -20 -36)">
+          <path d="M0 57H71V62H0Z M71 0L74 4V61L71 57Z" fill="var(--side)"/>
+          <path d="M0 0H71V57H0Z" fill="var(--paper)"/>
+          <path d="M71 6H78V16H71M71 22H78V32H71M71 38H78V48H71" fill="var(--wash)"/>
+          <rect x="5" y="5" width="60" height="10" fill="var(--wash)" stroke="none"/>
+          <path d="M6 22H65M6 32H65M6 42H65M24 15V51" stroke="var(--rule)"/>
+          <path d="M10 10H28M10 27H17M10 37H17M10 47H17M30 27H54M30 37H61M30 47H47" stroke="var(--dns)" stroke-width="1.5"/>
+          <path d="M-3 11L4 11M-3 24H4M-3 37H4M-3 50H4" stroke-width="2"/>
+        </g>
+        <g transform="translate(26 13)">
+          <circle r="15" fill="var(--paper)" stroke="var(--dns)"/>
+          <ellipse rx="6.5" ry="14.5" fill="none" stroke="var(--dns)"/>
+          <path d="M-15 0H15M-12-8Q0-4 12-8M-12 8Q0 4 12 8" stroke="var(--dns)"/>
+        </g>
+      </g>
+      <g id="lm-resolver">
+        <path d="M-40-20V19C-40 38 26 38 26 19V-20" fill="var(--side)"/>
+        <path d="M-40 5C-40 24 26 24 26 5V-20H-40Z" fill="var(--paper)"/>
+        <path d="M-40-8C-40 11 26 11 26-8V-20H-40Z" fill="var(--wash)"/>
+        <ellipse cx="-7" cy="-20" rx="33" ry="13.7" fill="var(--paper)"/>
+        <ellipse cx="-7" cy="-20" rx="22" ry="8.6" fill="var(--wash)" stroke="var(--rule)"/>
+        <path d="M-17-20L-9-17L4-23" stroke="var(--dns)" stroke-width="2.1"/>
+        <path d="M-32 0l5 2M-32 14l5 2M-32 26l5 2" stroke="var(--dns)" stroke-width="2.5"/>
+        <path d="M30 17L47 34" stroke="var(--edge)" stroke-width="8"/>
+        <path d="M30 17L47 34" stroke="var(--wash)" stroke-width="5.5"/>
+        <circle cx="19" cy="6" r="19" fill="var(--paper)" stroke="var(--dns)" stroke-width="2.3"/>
+        <path d="M19-8V-5M19 17V20M5 6H8M30 6H33M19-3V6L26 10" stroke="var(--dns)" stroke-width="1.65"/>
+      </g>
+      <g id="lm-blade">
+        <path d="M-51-6L19 10V28L-51 12Z" fill="var(--paper)"/>
+        <path d="M19 10L50-10V8L19 28Z" fill="var(--side)"/>
+        <path d="M-51-6L-20-26L50-10L19 10Z" fill="var(--wash)"/>
+        <path d="M-39-6L-18-19L37-7L16 6Z" stroke="var(--rule)"/>
+        <path d="M-43 0V7M-39 1V8M-35 2V9M-31 3V10M-27 4V11M-23 5V12" stroke="var(--edge)" stroke-width="1.35"/>
+        <path d="M-12 10L-3 12" stroke="var(--dns)" stroke-width="2.6"/>
+        <circle cx="9" cy="16" r="2.6" fill="var(--leaf)" stroke="none"/>
+        <path d="M26 12L43 1M26 17L43 6" stroke="var(--edge)"/>
+      </g>
+      <g id="lm-server">
+        <use href="#lm-blade" y="13"/><use href="#lm-blade" y="-11"/>
+        <path d="M-15-28L17-21M-23-23L9-16" stroke="var(--dns)" stroke-width="1.6" fill="none"/>
+      </g>
+      <g id="lm-browser">
+        <path d="M-45-37L39-25Q42-25 42-21V27L-48 14V-33Q-48-37-45-37Z" fill="var(--side)"/>
+        <g transform="matrix(1 .143 0 1 -44 -33)">
+          <rect width="82" height="43" rx="1.5" fill="var(--paper)"/>
+          <path d="M0 9H82" stroke="var(--rule)"/>
+          <path d="M4 4.5H5M9 4.5H10M14 4.5H15" stroke="var(--dns)" stroke-width="2.4"/>
+          <rect x="21" y="2" width="55" height="5" rx="2.4" fill="var(--wash)" stroke="none"/>
+          <use href="#lm-slice" transform="translate(40 25) scale(.69)" stroke="none"/>
+          <path d="M42 16Q44 8 55 12Q52 18 42 16Z" fill="var(--leaf)" stroke="none"/>
+        </g>
+        <path d="M-48 14L42 27L53 38L-37 26Z" fill="var(--paper)"/>
+        <path d="M-37 26L53 38L52 41L-38 29L-48 17V14Z" fill="var(--side)"/>
+        <path d="M-37 18L35 28L39 32L-33 22Z" fill="var(--rule)" stroke="none"/>
+      </g>
+      <g id="lm-page">
+        <g transform="matrix(1 -.115 0 1 -46 -26)">
+          <path d="M1 66L-3 63V-2L1 0" fill="var(--side)"/>
+          <path d="M-3-2H89L92 0H1Z" fill="var(--paper)"/>
+          <rect width="92" height="66" rx="2.5" fill="var(--paper)"/>
+          <path d="M0 10H92" stroke="var(--rule)"/>
+          <path d="M6 5H7M11 5H12M16 5H17" stroke="var(--web)" stroke-width="2.5"/>
+          <path d="M60 5H68M73 5H79M83 5H86" stroke="var(--edge)"/>
+          <path d="M6 15H86V46H6Z" fill="var(--mist)" stroke="none"/>
+          <circle cx="66" cy="24" r="5.2" fill="var(--lime)" stroke="none"/>
+          <path d="M6 40Q15 31 25 35T42 34T62 32T86 27V46H6Z" fill="var(--leafwash)" stroke="none"/>
+          <path d="M6 37Q27 30 42 39T69 39T86 33V46H6Z" fill="var(--web)" stroke="none"/>
+          <path d="M12 22H39M12 27H27" stroke="var(--ink)" stroke-width="1.7"/>
+          <path d="M6 52H30V60H6ZM34 52H58V60H34ZM62 52H86V60H62Z" stroke="var(--rule)" fill="var(--side)"/>
+        </g>
+      </g>
+      <g id="lm-check">
+        <g transform="matrix(1 .2 -.34 .88 -19 -39)">
+          <rect width="62" height="80" y="3" rx="4" fill="var(--side)"/>
+          <rect width="62" height="80" rx="4" fill="var(--wash)"/>
+          <rect x="5" y="6" width="52" height="68" rx="2" fill="var(--paper)"/>
+          <rect x="19" y="-2" width="23" height="12" rx="3" fill="var(--side)"/>
+          <path d="M10 23l4 4 7-9M10 39l4 4 7-9M10 55l4 4 7-9" stroke="var(--leaf)" stroke-width="2.4"/>
+          <path d="M26 24H50M26 40H50M26 56H50" stroke-width="1.6"/>
+        </g>
+        <path d="M28 19L45 34" stroke="var(--edge)" stroke-width="6"/>
+        <circle cx="18" cy="9" r="17" fill="var(--paper)" stroke="var(--dns)" stroke-width="2"/>
+        <path d="M10 9l5 5 10-12" fill="none" stroke="var(--leaf)" stroke-width="2.5"/>
+      </g>
+      <g id="lm-phone" transform="matrix(1 .15 -.22 .94 -13 -40)">
+        <rect x="-3" y="3" width="44" height="80" rx="6" fill="var(--side)"/>
+        <rect width="44" height="80" rx="6" fill="var(--paper)"/>
+        <rect x="4" y="9" width="36" height="62" rx="3" fill="var(--wash)" stroke="var(--rule)"/>
+        <path d="M18 5H26M17 75H27" stroke-width="1.7"/>
+        <use href="#lm-slice" transform="translate(22 34) scale(.81)" stroke="none"/>
+        <path d="M10 54H34M13 59H31" stroke="var(--dns)" stroke-width="1.9"/>
+      </g>
+      <g id="lm-gate">
+        <path d="M-33 18C-56 18-60-11-36-16C-34-40 0-43 12-24C24-32 41-21 39-9C59-4 56 18 39 18Z" fill="var(--wash)"/>
+        <path d="M0-15C8-10 15-8 23-8V8Q23 26 0 40Q-23 26-23 8V-8Q-12-8 0-15Z" fill="var(--paper)" stroke="var(--dns)" stroke-width="1.6"/>
+        <path d="M-11 10L-3 18L11 0" stroke="var(--web)" stroke-width="3.5"/>
+      </g>
+      <g id="lm-link">
+        <path d="M-4 16L-11 23A18 18 0 0 1-37-3L-18-22A18 18 0 0 1 8-21M4-16L11-23A18 18 0 0 1 37 3L18 22A18 18 0 0 1-8 21" stroke="var(--edge)" stroke-width="11"/>
+        <path d="M-4 16L-11 23A18 18 0 0 1-37-3L-18-22A18 18 0 0 1 8-21M4-16L11-23A18 18 0 0 1 37 3L18 22A18 18 0 0 1-8 21" stroke="var(--wash)" stroke-width="8"/>
+        <path d="M-16 12L16-12" stroke="var(--dns)" stroke-width="6"/>
+      </g>
+      <g id="lm-report" transform="matrix(1 .17 -.29 .85 -20 -41)">
+        <path d="M-3 3H59V85H-3Z" fill="var(--side)"/>
+        <path d="M0 0H46L62 16V82H0Z" fill="var(--paper)"/>
+        <path d="M46 0V16H62Z" fill="var(--wash)"/>
+        <path d="M8 14H33M8 21H44M8 63H53M8 70H41" stroke-width="1.8"/>
+        <path d="M10 54V41H19V54ZM25 54V34H34V54ZM40 54V26H49V54Z" fill="var(--web)" stroke="none"/>
+      </g>
+    </defs>
+    <g id="lm-drawing"></g>
+  </svg>
+  <div class="lesson-key lm-caption"></div>
+  <div class="lesson-explain" aria-live="polite" aria-atomic="true"></div>
+  <dl class="lesson-fallback">
+    <dt>切换前 · Spaceship 负责解析</dt><dd data-guide="before">假设缓存里还没有答案。解析器根据 .si 的委派找到 Spaceship，取回四个 IP。浏览器选用其中一个地址，连接 GitHub Pages 读取主页。</dd>
+    <dt>切换预检 · 直接问新服务器</dt><dd data-guide="test">切换前，注册局的 Zonemaster 工具可以直接向指定的两台 Cloudflare 服务器提问。预检时两台的权威应答一致，访客仍按原来的路线访问。</dd>
+    <dt>切换后 · Cloudflare 负责解析</dt><dd data-guide="next">拿到新委派的解析器改向 Cloudflare 查询。四个地址和切换前相同，浏览器仍直接连接 GitHub Pages。域名继续在 Spaceship 续费。</dd>
+    <dt>故障回放 · 旧 DS 还在缓存中</dt><dd data-guide="fault">12 月 26 日关闭旧签名后，部分解析器还保存着旧 DS。它们要求验签，却拿不到有效签名，于是返回 SERVFAIL。浏览器还没来得及连接网站。</dd>
+    <dt>未来手账 · 访问方案示意</dt><dd data-guide="journal">这是尚未部署的设想。普通访客仍直连 GitHub Pages。手账经由工作站主动建立的隧道访问。本人验证身份后可以管理手账，分享链接只允许查看指定报告，后端负责核对范围和撤销状态。</dd>
+  </dl>
+  <details>
+    <summary>切换前后相同的 6 条 DNS 记录</summary>
+    <dl class="lesson-glossary">
+      <dt>4 条 A</dt><dd>根域名指向 GitHub Pages 的四个 IPv4 地址。
+        <div class="lesson-ips"><span>185.199.108.153</span><span>185.199.109.153</span><span>185.199.110.153</span><span>185.199.111.153</span></div>
+      </dd>
+      <dt>1 条 CNAME</dt><dd>www 是这个站点在 GitHub Pages 上所用域名的别名。</dd>
+      <dt>1 条 TXT</dt><dd>供 GitHub 验证域名所有权，验证值省略。</dd>
+      <dt>TTL</dt><dd>这六条记录当时均为 30 分钟。另有上级区域的 NS 委派缓存时间。</dd>
+    </dl>
+  </details>
+</figure><p>自动扫描只找到了五条记录。补上缺少的验证 TXT 后，逐条对照旧配置，两边均为四条 A、一条 CNAME 和一条 TXT。全部选用仅解析模式，访客仍直接向 GitHub Pages 请求网页。</p>
+    <h3>12 月 26 日的切换记录</h3>
+    <ol class="tide-log"><li><time>15:56</time><div>关闭旧的 DNS 安全签名配置。随后有解析器仍在使用旧的信任信息，部分查询短暂失败。</div></li><li><time>18:57</time><div>在抽查的两个公共解析器上，已经查不到旧的 DS 记录。</div></li><li><time>19:37</time><div>预检时指定两台新服务器，确认它们都能回答查询。此时正式委派尚未更改。</div></li><li><time>21:46</time><div>在注册商处保存新的 NS。接着核对两台新服务器的记录，分别检查主页、文章和 www 跳转。</div></li><li><time>22:06</time><div>这次抽查的六台 .si 上级服务器首次都给出了新委派。部分公共解析器仍有旧答案。</div></li></ol>
+    <details class="recap"><summary>为什么切换期间，有的人仍能顺利打开网站？</summary><p>两边的网页地址相同。只要解析器能正常接受得到的答案，即使查的是不同的权威服务器，最后也能到达同一个网站。</p></details></section>
+<section aria-labelledby="s5">
+ <h2 id="s5"><span aria-hidden="true">05</span>DNSSEC 为什么要等</h2>
+ <p>当晚有两个容易混淆的时间。网站记录的 <strong>TTL 是 30 分钟</strong>，而上级返回的旧 NS 委派允许缓存 <strong>7,200 秒，也就是 2 小时</strong>。TTL 规定一份应答通常可以在缓存里使用多久，各处的计时从各自收到它时开始。</p>
+    <p>如果某个解析器恰好在 22:06 前收到旧委派，就可能一直用到次日 00:06 附近。于是那晚把 00:06 作为再次检查的参考时间。即使到了这一刻，也无法证明全世界的缓存都已更新。</p>
+    <p><strong>DNSSEC</strong> 让支持验证的解析器检查 DNS 数据的来源和完整性。域名的权威服务器发布公钥 <strong>DNSKEY</strong>，给记录集附上签名 <strong>RRSIG</strong>。上一级保存的 <strong>DS</strong> 包含用来核对下一级密钥的摘要。这样，验证可以一层层传递下来。</p><figure class="lesson-figure" id="lime-dnssec-lesson" data-prefix="lsn" aria-labelledby="lsn-heading">
+  <figcaption id="lsn-heading">
+    <svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true">
+      <use href="#lsn-slice" transform="translate(15 21) scale(.89)"/>
+      <path d="M17 9Q18 0 33 2Q30 12 17 9Z" fill="var(--leaf)"/>
+      <path d="M12 10Q16 5 29 4" stroke="var(--leaf)" fill="none"/>
+    </svg>
+    <span class="lesson-number">图 02</span>
+    <strong>换完 DNS，<wbr>何时能恢复验签？</strong>
+  </figcaption>
+  <div class="lesson-scenes" role="group" aria-label="换完 DNS，何时能恢复验签？，切换场景">
+    <button type="button" data-scene="now" aria-pressed="true">新旧缓存</button>
+    <button type="button" data-scene="sign" aria-pressed="false">开启签名</button>
+    <button type="button" data-scene="post" aria-pressed="false">登记 DS</button>
+    <button type="button" data-scene="ok" aria-pressed="false">验证通过</button>
+    <button type="button" data-scene="fault" aria-pressed="false">过早登记</button>
+  </div>
+  <div class="compact-scenes">
+    <button type="button" data-move="-1" aria-label="上一个场景"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m16 5-7 7 7 7"/></svg></button>
+    <select aria-label="换完 DNS，何时能恢复验签？，切换场景">
+      <option value="now">1 / 5　新旧缓存</option>
+    <option value="sign">2 / 5　开启签名</option>
+    <option value="post">3 / 5　登记 DS</option>
+    <option value="ok">4 / 5　验证通过</option>
+    <option value="fault">5 / 5　过早登记</option>
+    </select>
+    <button type="button" data-move="1" aria-label="下一个场景"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 7 7-7 7"/></svg></button>
+  </div>
+  <svg class="lesson-art lsn-art" width="100%" role="img" aria-labelledby="lsn-title" aria-describedby="lsn-desc">
+    <title id="lsn-title">换完 DNS，何时能恢复验签？</title>
+    <desc id="lsn-desc"></desc>
+    <defs>
+      <g id="lsn-slice" stroke-linejoin="round">
+        <circle r="15" fill="var(--lime)" stroke="var(--leaf)" stroke-width="1.4"/>
+        <circle r="12" fill="var(--pulp)" stroke="var(--paper)" stroke-width="1.5"/>
+        <path d="M0-12V12M-12 0H12M-8.5-8.5L8.5 8.5M-8.5 8.5L8.5-8.5" stroke="var(--paper)" stroke-width="1.35"/>
+        <circle r="2" fill="var(--paper)"/>
+      </g>
+      <g id="lsn-record">
+        <path d="M-51 19L19 36L50-4V0L19 40L-51 23Z" fill="var(--side)"/>
+        <path d="M-51 19L19 36L50-4L-19-21Z" fill="var(--paper)"/>
+        <path d="M-51 12L19 29L50-11V-7L19 33L-51 16Z" fill="var(--side)"/>
+        <path d="M-51 12L19 29L50-11L-19-28Z" fill="var(--paper)"/>
+        <g transform="matrix(1 .244 -.56 .708 -20 -36)">
+          <path d="M0 57H71V62H0Z M71 0L74 4V61L71 57Z" fill="var(--side)"/>
+          <path d="M0 0H71V57H0Z" fill="var(--paper)"/>
+          <path d="M71 6H78V16H71M71 22H78V32H71M71 38H78V48H71" fill="var(--wash)"/>
+          <rect x="5" y="5" width="60" height="10" fill="var(--wash)" stroke="none"/>
+          <path d="M6 22H65M6 32H65M6 42H65M24 15V51" stroke="var(--rule)"/>
+          <path d="M10 10H28M10 27H17M10 37H17M10 47H17M30 27H54M30 37H61M30 47H47" stroke="var(--dns)" stroke-width="1.5"/>
+          <path d="M-3 11L4 11M-3 24H4M-3 37H4M-3 50H4" stroke-width="2"/>
+        </g>
+        <g transform="translate(26 13)">
+          <circle r="15" fill="var(--paper)" stroke="var(--dns)"/>
+          <ellipse rx="6.5" ry="14.5" fill="none" stroke="var(--dns)"/>
+          <path d="M-15 0H15M-12-8Q0-4 12-8M-12 8Q0 4 12 8" stroke="var(--dns)"/>
+        </g>
+      </g>
+      <g id="lsn-resolver">
+        <path d="M-40-20V19C-40 38 26 38 26 19V-20" fill="var(--side)"/>
+        <path d="M-40 5C-40 24 26 24 26 5V-20H-40Z" fill="var(--paper)"/>
+        <path d="M-40-8C-40 11 26 11 26-8V-20H-40Z" fill="var(--wash)"/>
+        <ellipse cx="-7" cy="-20" rx="33" ry="13.7" fill="var(--paper)"/>
+        <ellipse cx="-7" cy="-20" rx="22" ry="8.6" fill="var(--wash)" stroke="var(--rule)"/>
+        <path d="M-17-20L-9-17L4-23" stroke="var(--dns)" stroke-width="2.1"/>
+        <path d="M-32 0l5 2M-32 14l5 2M-32 26l5 2" stroke="var(--dns)" stroke-width="2.5"/>
+        <path d="M30 17L47 34" stroke="var(--edge)" stroke-width="8"/>
+        <path d="M30 17L47 34" stroke="var(--wash)" stroke-width="5.5"/>
+        <circle cx="19" cy="6" r="19" fill="var(--paper)" stroke="var(--dns)" stroke-width="2.3"/>
+        <path d="M19-8V-5M19 17V20M5 6H8M30 6H33M19-3V6L26 10" stroke="var(--dns)" stroke-width="1.65"/>
+      </g>
+      <g id="lsn-blade">
+        <path d="M-51-6L19 10V28L-51 12Z" fill="var(--paper)"/>
+        <path d="M19 10L50-10V8L19 28Z" fill="var(--side)"/>
+        <path d="M-51-6L-20-26L50-10L19 10Z" fill="var(--wash)"/>
+        <path d="M-39-6L-18-19L37-7L16 6Z" stroke="var(--rule)"/>
+        <path d="M-43 0V7M-39 1V8M-35 2V9M-31 3V10M-27 4V11M-23 5V12" stroke="var(--edge)" stroke-width="1.35"/>
+        <path d="M-12 10L-3 12" stroke="var(--dns)" stroke-width="2.6"/>
+        <circle cx="9" cy="16" r="2.6" fill="var(--leaf)" stroke="none"/>
+        <path d="M26 12L43 1M26 17L43 6" stroke="var(--edge)"/>
+      </g>
+      <g id="lsn-server">
+        <use href="#lsn-blade" y="13"/><use href="#lsn-blade" y="-11"/>
+        <path d="M-15-28L17-21M-23-23L9-16" stroke="var(--dns)" stroke-width="1.6" fill="none"/>
+      </g>
+      <g id="lsn-browser">
+        <path d="M-45-37L39-25Q42-25 42-21V27L-48 14V-33Q-48-37-45-37Z" fill="var(--side)"/>
+        <g transform="matrix(1 .143 0 1 -44 -33)">
+          <rect width="82" height="43" rx="1.5" fill="var(--paper)"/>
+          <path d="M0 9H82" stroke="var(--rule)"/>
+          <path d="M4 4.5H5M9 4.5H10M14 4.5H15" stroke="var(--dns)" stroke-width="2.4"/>
+          <rect x="21" y="2" width="55" height="5" rx="2.4" fill="var(--wash)" stroke="none"/>
+          <use href="#lsn-slice" transform="translate(40 25) scale(.69)" stroke="none"/>
+          <path d="M42 16Q44 8 55 12Q52 18 42 16Z" fill="var(--leaf)" stroke="none"/>
+        </g>
+        <path d="M-48 14L42 27L53 38L-37 26Z" fill="var(--paper)"/>
+        <path d="M-37 26L53 38L52 41L-38 29L-48 17V14Z" fill="var(--side)"/>
+        <path d="M-37 18L35 28L39 32L-33 22Z" fill="var(--rule)" stroke="none"/>
+      </g>
+      <g id="lsn-page">
+        <g transform="matrix(1 -.115 0 1 -46 -26)">
+          <path d="M1 66L-3 63V-2L1 0" fill="var(--side)"/>
+          <path d="M-3-2H89L92 0H1Z" fill="var(--paper)"/>
+          <rect width="92" height="66" rx="2.5" fill="var(--paper)"/>
+          <path d="M0 10H92" stroke="var(--rule)"/>
+          <path d="M6 5H7M11 5H12M16 5H17" stroke="var(--web)" stroke-width="2.5"/>
+          <path d="M60 5H68M73 5H79M83 5H86" stroke="var(--edge)"/>
+          <path d="M6 15H86V46H6Z" fill="var(--mist)" stroke="none"/>
+          <circle cx="66" cy="24" r="5.2" fill="var(--lime)" stroke="none"/>
+          <path d="M6 40Q15 31 25 35T42 34T62 32T86 27V46H6Z" fill="var(--leafwash)" stroke="none"/>
+          <path d="M6 37Q27 30 42 39T69 39T86 33V46H6Z" fill="var(--web)" stroke="none"/>
+          <path d="M12 22H39M12 27H27" stroke="var(--ink)" stroke-width="1.7"/>
+          <path d="M6 52H30V60H6ZM34 52H58V60H34ZM62 52H86V60H62Z" stroke="var(--rule)" fill="var(--side)"/>
+        </g>
+      </g>
+      <g id="lsn-shield">
+        <path d="M0-35Q15-24 33-24V-3Q33 24 0 40Q-33 24-33-3V-24Q-15-24 0-35Z" fill="var(--leafwash)" stroke="var(--leaf)" stroke-width="2"/>
+        <path d="M0-28Q14-18 26-18V-3Q26 17 0 32Q-26 17-26-3V-18Q-12-18 0-28Z" fill="var(--paper)" stroke="var(--leaf)"/>
+        <path d="M-13 0L-4 10L14-9" stroke="var(--leaf)" stroke-width="4"/>
+      </g>
+      <g id="lsn-seal">
+        <path d="M-8 3L-12 25L-3 20L2 25L6 5L10 22L16 18L21 20L12 1Z" fill="var(--wash)" stroke="var(--dns)"/>
+        <circle r="17" fill="var(--paper)" stroke="var(--dns)" stroke-width="2"/>
+        <circle r="13" stroke="var(--dns)" fill="var(--wash)"/>
+        <path d="M-7 0l5 5 9-11" stroke="var(--dns)" stroke-width="2.5"/>
+      </g>
+      <g id="lsn-key" transform="rotate(-20)">
+        <circle cx="-20" cy="0" r="15" stroke="var(--edge)" fill="var(--paper)"/>
+        <path d="M-5 0H27V9M15 0V7" stroke="var(--dns)" stroke-width="5"/>
+        <circle cx="-20" cy="0" r="9" fill="var(--wash)" stroke="var(--dns)" stroke-width="2"/>
+      </g>
+      <g id="lsn-cloud">
+        <path d="M-30 28C-57 28-60-8-36-9C-33-41 6-45 17-23Q40-25 40-6C61-2 57 28 37 28Z" fill="var(--wash)" stroke="var(--dns)"/>
+        <use href="#lsn-key" transform="translate(2 1) scale(.8)"/>
+      </g>
+    </defs>
+    <g id="lsn-drawing"></g>
+  </svg>
+  <div class="lesson-key lsn-caption"></div>
+  <div class="lesson-explain" aria-live="polite" aria-atomic="true"></div>
+  <dl class="lesson-fallback">
+    <dt>新旧缓存 · 22:14 实测</dt><dd data-guide="now">2026 年 12 月 26 日 22:14，部分公共解析节点仍沿用旧委派，另一些已经找到 Cloudflare。两边返回相同的地址，.si 上还没有 DS。</dd>
+    <dt>开启签名 · 步骤演示</dt><dd data-guide="sign">等旧委派缓存期走完，复查通过，再由 Cloudflare 开启签名。先确认两台新服务器都能提供正确的公钥和签名。这时上级还没有 DS。</dd>
+    <dt>登记 DS · 步骤演示</dt><dd data-guide="post">通过域名注册商 Spaceship 把 Cloudflare 提供的新 DS 提交给 .si 注册局。以前的 DS 对应旧密钥，不能直接复用。</dd>
+    <dt>验证通过 · 成功演示</dt><dd data-guide="ok">验证型解析器先用 .si 的 DS 认证新密钥，再核对记录签名。成功时，可信解析器可以在应答中给出 AD 标记。网站能否打开，还要单独测试 HTTPS。</dd>
+    <dt>过早登记 · 风险演示</dt><dd data-guide="fault">假如解析器已经读到新 DS，却仍向未签名的旧服务器查询，它就可能因验签失败而返回 SERVFAIL。同一时刻，不同访客可能看到不同结果。</dd>
+  </dl>
+  <details>
+    <summary>验签时会遇到的 6 个术语</summary>
+    <dl class="lesson-glossary">
+      <dt>NS</dt><dd>负责回答这个域名的权威服务器名称。</dd>
+      <dt>TTL</dt><dd>通常允许缓存一份 DNS 应答的时间上限。</dd>
+      <dt>DNSKEY</dt><dd>权威服务器公开的公钥记录，用于验签。</dd>
+      <dt>RRSIG</dt><dd>同名、同类型的一组 DNS 记录的数字签名。</dd>
+      <dt>DS</dt><dd>上一级区域保存的公钥摘要等信息，用来识别下一级的密钥。</dd>
+      <dt>AD</dt><dd>本例中，验证型解析器确认数据真实后返回的标记。</dd>
+    </dl>
+  </details>
+</figure><h3>同一种错误，可能发生两次</h3>
+    <p><strong>关闭旧签名时。</strong> 旧 DS 还在缓存里，旧的签名或密钥已经查不到。解析器期待一份能验证的回答，却无法完成验证，便可能返回 <code>SERVFAIL</code>。这解释了当天尚未切换 NS 就出现的部分失败。</p>
+    <p><strong>过早登记新 DS 时。</strong> 如果先公布新 DS，仍沿用旧 NS 的解析器可能拿到与它不匹配的答案。这是第二张图演示的风险。</p>
+    <p>在这次采用的迁移方式里，先复查委派和缓存，再让新服务商签名，核对新服务器的密钥和签名，随后通过注册商登记相应的 DS。最后从验证型解析器复查信任链，再单独测试 HTTPS 访问。</p>
+    <aside class="snapshot">本章以 2026 年 12 月 26 日晚的观测为准，图中的恢复步骤用于演示。时间均为北京时间。</aside>
+    <details class="recap"><summary>已经有 HTTPS，为什么还要 DNSSEC？</summary><p>DNSSEC 验证查地址时取得的 DNS 数据。HTTPS 验证连接对端的网站身份并加密通信。两次检查发生在不同环节。</p></details></section>
+<section aria-labelledby="s6">
+ <h2 id="s6"><span aria-hidden="true">06</span>从个人主页到私人手账</h2>
+ <p>把网页做出来以后，还有一个更具体的问题。自己希望用手机和电脑查看全部记录，收件人只需要读其中一篇，普通访客则可以自由浏览公开手记。</p>
+    <p>一台持续开机的工作站可以运行后端。能否从外面连进来，还取决于路由、防火墙、运营商和所在网络的管理规则。即使有公网 IP，也要先确认网络允许提供这种服务。</p>
+    <p>一种可选方案是 <strong>Cloudflare Tunnel</strong>。工作站主动向 Cloudflare 建立连接，外部请求经由这条连接抵达指定服务。它解决的是可达性。哪些人有权看什么，仍然要单独设计。</p>
+    <dl class="term-sheet"><div><dt>公开主页</dt><dd>继续提供静态网页。访问公开文章时不需要请求私人手账的内容。</dd></div><div><dt>本人访问</dt><dd>可用身份访问控制保护入口，再由手账服务检查登录会话和操作权限。</dd></div><div><dt>单篇分享</dt><dd>设想由服务端只返回被选中的报告，排除私人复盘和其他目录。撤销后停止新的访问，已被保存的副本无法远程收回。</dd></div></dl>
+    <p>这些功能还在规划中。打开<a href="#lime-dns-map" data-route="journal">「未来手账」示意图</a>，可以对比本人访问和单篇分享的两条路线。</p>
+    <details class="recap"><summary>怎样判断一个新功能放在哪里？</summary><p>先问数据放在哪里、谁有权读取、是否需要多台设备看到同一份结果。纯展示和本地交互通常可以在浏览器完成，跨设备保存和访问授权则需要可信的服务端。</p></details>
+    <div class="lesson-finish"><svg class="citrus-guide" viewBox="0 0 112 112" fill="none" stroke="#163e60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <ellipse cx="51" cy="101" rx="42" ry="4" stroke="none" fill="#6e9aba" opacity=".25"/>
+  <path fill="#163e60" d="M37 83Q30 90 28 97Q34 103 45 90ZM66 89Q84 104 88 86Q83 81 75 84Z"/>
+  <path fill="#347daf" d="M29 48Q12 44 10 58L6 79Q5 89 20 90L37 89 42 51Z"/>
+  <path fill="#75b6d8" d="M9 63Q24 62 21 71L18 83H6ZM12 48Q13 40 22 41L39 45 35 59 17 57Q10 56 12 48Z"/>
+  <path stroke-width="2" d="M15 54q9-1 6-7-3-4-5 2M9 71h9"/>
+  <path fill="#fffdf5" d="M33 76Q25 72 14 78L22 82 16 88Q27 91 40 80Z"/>
+  <path fill="#ff903e" d="M80 68Q88 66 93 58Q100 51 102 61Q102 72 85 80Z"/>
+  <path fill="#ffca65" d="M52 25C72 21 91 33 92 56C94 79 83 91 60 92C37 96 21 82 22 61C22 40 35 28 52 25Z"/>
+  <path fill="#ff903e" stroke="none" d="M55 26C37 34 34 58 49 69Q65 83 90 61C90 81 76 91 55 91C15 93 12 36 55 26Z"/>
+  <path stroke="#fffdf5" stroke-width="4.4" d="M35 45Q38 37 45 35"/>
+  <path fill="#8bc980" d="M52 24Q33 23 29 7Q47 4 52 24Z"/>
+  <path fill="#58aa87" d="M53 24Q54 6 82 8Q76 24 53 24Z"/>
+  <path stroke-width="2.2" d="M53 27Q54 20 68 14M46 26Q51 29 58 26"/>
+  <path fill="#fffdf5" d="M24 67Q45 87 88 73Q84 87 54 87Q29 85 24 75Z"/>
+  <path stroke="#347daf" stroke-width="2" d="M33 77Q53 87 81 79"/>
+  <path fill="#ff903e" d="M29 66C38 58 48 64 47 75C46 86 31 81 27 75"/>
+  <ellipse cx="56" cy="53" rx="3.5" ry="5.4" fill="#163e60" stroke="none"/>
+  <ellipse cx="80" cy="50" rx="3.4" ry="5" fill="#163e60" stroke="none"/>
+  <circle cx="57" cy="51" r="1.2" stroke="none" fill="#fffdf5"/><circle cx="81" cy="48" r="1.2" stroke="none" fill="#fffdf5"/>
+  <path fill="#eb6428" d="M63 59 74 58Q72 69 67 65Z" stroke-width="2.2"/>
+  <path d="m48 61 5-1m29-2 4-1" stroke="#ef7544" stroke-width="4"/>
+  <circle cx="28" cy="56" r="1.3" stroke="none" fill="#eb6428"/><circle cx="32" cy="59" r="1.1" stroke="none" fill="#eb6428"/><circle cx="34" cy="54" r="1.2" stroke="none" fill="#eb6428"/>
+  <path transform="translate(97 32) scale(1.1)" fill="#ffca65" stroke="#eb6428" stroke-width="1.6" d="M0-7Q1-1 6 0Q1 1 0 7Q-1 1-6 0Q-1-1 0-7Z"/>
+</svg><div><strong>回到最初的那个网址</strong><p>下次看到一个打不开的页面，可以从查地址、建立连接、取得网页这三步开始，先找出问题发生在哪一步。</p></div></div></section><details class="references"><summary>资料与延伸阅读</summary>
+<ul>
+<li><a href="https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">MDN · 万维网是如何工作的</a></li>
+<li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub · 静态网站与 Pages</a></li>
+<li><a href="https://www.cloudflare.com/learning/dns/what-is-dns/">Cloudflare · DNS 查询的过程</a></li>
+<li><a href="https://developers.cloudflare.com/dns/dnssec/">DNSSEC 迁移和启用</a> · <a href="https://developers.cloudflare.com/dns/dnssec/troubleshooting/">验证与故障排查</a></li>
+<li><a href="https://developers.cloudflare.com/tunnel/">Cloudflare Tunnel</a> · <a href="https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/">网页应用的访问控制</a></li>
+</ul></details><div class="fin" aria-hidden="true"><svg class="fin-sketch hand-sketch" viewBox="0 0 108 28" fill="none" aria-hidden="true">
+ <circle class="spot-citrus" cx="54" cy="14.5" r="5.2" opacity=".85"/>
+ <path class="line-fine" d="M8 15.2C22 14.4 34 14.6 43 14.8M65 14.8C74 14.6 86 14.4 100 15.2" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity=".55"/>
+ <path class="line-ink" d="M54 9.2C57 9.1 59.4 11.5 59.3 14.5C59.2 17.5 56.8 19.8 53.8 19.8C50.8 19.8 48.6 17.4 48.7 14.4C48.8 11.4 51.1 9.3 54 9.2Z" stroke="currentColor" stroke-width="1.45"/>
+ <path class="line-ink" d="M54 9C55 5.8 58 4.2 61.2 5C59.5 7.6 56.8 8.9 54 9Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+ <path class="line-citrus" d="M35 11.5L35.8 13.8L38 14.6L35.8 15.4L35 17.7L34.2 15.4L32 14.6L34.2 13.8Z" stroke-width="1.15" stroke-linejoin="round"/>
+ <path class="line-citrus" d="M73 11.5L73.8 13.8L76 14.6L73.8 15.4L73 17.7L72.2 15.4L70 14.6L72.2 13.8Z" stroke-width="1.15" stroke-linejoin="round"/>
+</svg></div><a class="nextread" href="./first-note.html?from=coast"><div><small>回到起点　/　建站手记 </small><strong>域名买好了，网页放在哪儿？</strong></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></article>
+ <nav class="end-nav" aria-label="读完本文"><a class="return" href="./index.html#notes"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> 返回目录</a><a href="#start">回到开头 ↑</a></nav>
+ <aside class="outline"><nav aria-label="专题目录"><small>专题目录</small><a href="#s1"><span aria-hidden="true">01</span>从一个网址开始</a><a href="#s2"><span aria-hidden="true">02</span>网页住在哪里</a><a href="#s3"><span aria-hidden="true">03</span>浏览器怎样找到这座网站</a><a href="#s4"><span aria-hidden="true">04</span>一次真实的 DNS 迁移</a><a href="#s5"><span aria-hidden="true">05</span>DNSSEC 为什么要等</a><a href="#s6"><span aria-hidden="true">06</span>从个人主页到私人手账</a></nav></aside>
+ </main><footer class="foot"><span>© 2026　Suancheng</span><div><button data-open="about">关于本站</button></div></footer><dialog id="search" aria-label="全文搜索"><button class="iconbtn close" aria-label="关闭" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 19 19M5 19 19 5"/></svg></button><form role="search"><label for="find">搜索手记与专题</label>
+ <div class="searchbox"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" maxlength="160" id="find" placeholder="试试「域名」或「DNSSEC」" /></div></form>
+ <div class="results-info" aria-live="polite"></div><div class="results"><a data-slug="first-note" href="./first-note.html?from=coast"><span><small>编程 / 建站手记</small>域名买好了，网页放在哪儿？</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5m-12 0h12v12"/></svg></a><a data-slug="_learn" href="./learn.html?from=coast"><span><small>建站学习</small>一座网站是怎样建起来的？</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5m-12 0h12v12"/></svg></a></div>
+ <div class="search-empty" hidden><svg class="citrus-guide" viewBox="0 0 112 112" fill="none" stroke="#163e60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <ellipse cx="51" cy="101" rx="42" ry="4" stroke="none" fill="#6e9aba" opacity=".25"/>
+  <path fill="#163e60" d="M37 83Q30 90 28 97Q34 103 45 90ZM66 89Q84 104 88 86Q83 81 75 84Z"/>
+  <path fill="#347daf" d="M29 48Q12 44 10 58L6 79Q5 89 20 90L37 89 42 51Z"/>
+  <path fill="#75b6d8" d="M9 63Q24 62 21 71L18 83H6ZM12 48Q13 40 22 41L39 45 35 59 17 57Q10 56 12 48Z"/>
+  <path stroke-width="2" d="M15 54q9-1 6-7-3-4-5 2M9 71h9"/>
+  <path fill="#fffdf5" d="M33 76Q25 72 14 78L22 82 16 88Q27 91 40 80Z"/>
+  <path fill="#ff903e" d="M80 68Q88 66 93 58Q100 51 102 61Q102 72 85 80Z"/>
+  <path fill="#ffca65" d="M52 25C72 21 91 33 92 56C94 79 83 91 60 92C37 96 21 82 22 61C22 40 35 28 52 25Z"/>
+  <path fill="#ff903e" stroke="none" d="M55 26C37 34 34 58 49 69Q65 83 90 61C90 81 76 91 55 91C15 93 12 36 55 26Z"/>
+  <path stroke="#fffdf5" stroke-width="4.4" d="M35 45Q38 37 45 35"/>
+  <path fill="#8bc980" d="M52 24Q33 23 29 7Q47 4 52 24Z"/>
+  <path fill="#58aa87" d="M53 24Q54 6 82 8Q76 24 53 24Z"/>
+  <path stroke-width="2.2" d="M53 27Q54 20 68 14M46 26Q51 29 58 26"/>
+  <path fill="#fffdf5" d="M24 67Q45 87 88 73Q84 87 54 87Q29 85 24 75Z"/>
+  <path stroke="#347daf" stroke-width="2" d="M33 77Q53 87 81 79"/>
+  <path fill="#ff903e" d="M29 66C38 58 48 64 47 75C46 86 31 81 27 75"/>
+  <ellipse cx="56" cy="53" rx="3.5" ry="5.4" fill="#163e60" stroke="none"/>
+  <ellipse cx="80" cy="50" rx="3.4" ry="5" fill="#163e60" stroke="none"/>
+  <circle cx="57" cy="51" r="1.2" stroke="none" fill="#fffdf5"/><circle cx="81" cy="48" r="1.2" stroke="none" fill="#fffdf5"/>
+  <path fill="#eb6428" d="M63 59 74 58Q72 69 67 65Z" stroke-width="2.2"/>
+  <path d="m48 61 5-1m29-2 4-1" stroke="#ef7544" stroke-width="4"/>
+  <circle cx="28" cy="56" r="1.3" stroke="none" fill="#eb6428"/><circle cx="32" cy="59" r="1.1" stroke="none" fill="#eb6428"/><circle cx="34" cy="54" r="1.2" stroke="none" fill="#eb6428"/>
+  <path transform="translate(97 32) scale(1.1)" fill="#ffca65" stroke="#eb6428" stroke-width="1.6" d="M0-7Q1-1 6 0Q1 1 0 7Q-1 1-6 0Q-1-1 0-7Z"/>
+</svg><p>换个短一点的关键词，或试试「建站」。</p></div></dialog>
+ <dialog id="about" aria-label="关于一颗酸橙"><button class="iconbtn close" aria-label="关闭" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 19 19M5 19 19 5"/></svg></button>
+ <div class="about-title"><svg class="citrus-guide" viewBox="0 0 112 112" fill="none" stroke="#163e60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <ellipse cx="51" cy="101" rx="42" ry="4" stroke="none" fill="#6e9aba" opacity=".25"/>
+  <path fill="#163e60" d="M37 83Q30 90 28 97Q34 103 45 90ZM66 89Q84 104 88 86Q83 81 75 84Z"/>
+  <path fill="#347daf" d="M29 48Q12 44 10 58L6 79Q5 89 20 90L37 89 42 51Z"/>
+  <path fill="#75b6d8" d="M9 63Q24 62 21 71L18 83H6ZM12 48Q13 40 22 41L39 45 35 59 17 57Q10 56 12 48Z"/>
+  <path stroke-width="2" d="M15 54q9-1 6-7-3-4-5 2M9 71h9"/>
+  <path fill="#fffdf5" d="M33 76Q25 72 14 78L22 82 16 88Q27 91 40 80Z"/>
+  <path fill="#ff903e" d="M80 68Q88 66 93 58Q100 51 102 61Q102 72 85 80Z"/>
+  <path fill="#ffca65" d="M52 25C72 21 91 33 92 56C94 79 83 91 60 92C37 96 21 82 22 61C22 40 35 28 52 25Z"/>
+  <path fill="#ff903e" stroke="none" d="M55 26C37 34 34 58 49 69Q65 83 90 61C90 81 76 91 55 91C15 93 12 36 55 26Z"/>
+  <path stroke="#fffdf5" stroke-width="4.4" d="M35 45Q38 37 45 35"/>
+  <path fill="#8bc980" d="M52 24Q33 23 29 7Q47 4 52 24Z"/>
+  <path fill="#58aa87" d="M53 24Q54 6 82 8Q76 24 53 24Z"/>
+  <path stroke-width="2.2" d="M53 27Q54 20 68 14M46 26Q51 29 58 26"/>
+  <path fill="#fffdf5" d="M24 67Q45 87 88 73Q84 87 54 87Q29 85 24 75Z"/>
+  <path stroke="#347daf" stroke-width="2" d="M33 77Q53 87 81 79"/>
+  <path fill="#ff903e" d="M29 66C38 58 48 64 47 75C46 86 31 81 27 75"/>
+  <ellipse cx="56" cy="53" rx="3.5" ry="5.4" fill="#163e60" stroke="none"/>
+  <ellipse cx="80" cy="50" rx="3.4" ry="5" fill="#163e60" stroke="none"/>
+  <circle cx="57" cy="51" r="1.2" stroke="none" fill="#fffdf5"/><circle cx="81" cy="48" r="1.2" stroke="none" fill="#fffdf5"/>
+  <path fill="#eb6428" d="M63 59 74 58Q72 69 67 65Z" stroke-width="2.2"/>
+  <path d="m48 61 5-1m29-2 4-1" stroke="#ef7544" stroke-width="4"/>
+  <circle cx="28" cy="56" r="1.3" stroke="none" fill="#eb6428"/><circle cx="32" cy="59" r="1.1" stroke="none" fill="#eb6428"/><circle cx="34" cy="54" r="1.2" stroke="none" fill="#eb6428"/>
+  <path transform="translate(97 32) scale(1.1)" fill="#ffca65" stroke="#eb6428" stroke-width="1.6" d="M0-7Q1-1 6 0Q1 1 0 7Q-1 1-6 0Q-1-1 0-7Z"/>
+</svg><div><h2>一颗酸橙</h2><span lang="en">Suancheng</span></div></div>
+ <p>我是 Suancheng，在这里整理医学影像和编程笔记，也给短篇故事、分镜和照片留了位置。</p>
+ <p>站名取自《明日方舟》的夏日故事《直到大地变成一颗酸橙》。</p>
+ <nav class="about-topics" aria-label="按主题阅读"><a href="./index.html#research">研究</a><a href="./index.html#code">编程</a><a href="./index.html#stories">故事</a><a href="./index.html#life">生活</a><a class="study-link" href="./learn.html?from=coast">建站学习</a></nav>
+ <details class="credits"><summary>影像与字体</summary><p>首页原画和题字出自《明日方舟》活动「直到大地变成一颗酸橙」，相关权利归原权利人所有。</p><p>专题与目录的海岸水彩由 OpenAI 图像工具生成。主题插图与酸橙旅人采用原创 SVG 矢量绘制。</p><p>排版采用开源字体，<a href="./fonts/credits.txt">查看字体说明</a>。</p></details>
+ </dialog>
+ <dialog id="menu" aria-label="菜单"><button class="iconbtn close" aria-label="关闭" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 19 19M5 19 19 5"/></svg></button><nav><a href="./index.html">首页</a><a href="./index.html#research">研究</a><a href="./index.html#code">编程</a><a href="./index.html#stories">故事</a><a href="./index.html#life">生活</a><a class="study-link" href="./learn.html?from=coast">建站学习</a><button data-open="about">关于</button><button data-open="search">搜索</button></nav></dialog></body></html>

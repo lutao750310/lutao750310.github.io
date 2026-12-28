@@ -1,0 +1,21 @@
+一颗酸橙　·　字体与影像说明
+
+首页原画和题字出自《明日方舟》活动「直到大地变成一颗酸橙」，相关权利归原权利人所有。
+
+中文题签　Ma Shan Zheng，取题签所需字形
+https://github.com/google/fonts/tree/main/ofl/mashanzheng
+随附许可见 mashanzheng.txt
+
+英文手写体　Caveat
+https://github.com/google/fonts/tree/main/ofl/caveat
+随附许可见 caveat.txt
+
+西文斜体　Cormorant Garamond Italic
+https://github.com/google/fonts/tree/main/ofl/cormorantgaramond
+随附许可见 cormorantgaramond.txt
+
+西文正文　Space Grotesk
+https://github.com/google/fonts/tree/main/ofl/spacegrotesk
+随附许可见 spacegrotesk.txt
+
+以上字体文件为站点用 WOFF2 子集，均依照 SIL Open Font License 1.1 分发。其他文字调用设备本地字体。题签排版采用字体。
