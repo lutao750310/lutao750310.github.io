@@ -36,3 +36,15 @@
  window.addEventListener('resize',position)
  position()
 }
+
+document.querySelector('.show-poster').addEventListener('click',()=>{
+ const template=document.querySelector('#poster template')
+ const poster=template.content.querySelector('img')
+ const preview=document.querySelector('.canvas img').currentSrc
+ if(preview){
+  poster.style.backgroundImage='url('+JSON.stringify(preview)+')'
+  poster.addEventListener('load',()=>poster.style.removeProperty('background-image'),{once:true})
+  poster.addEventListener('error',()=>{poster.src=preview},{once:true})
+ }
+ template.replaceWith(poster)
+},{once:true})

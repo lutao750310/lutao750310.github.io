@@ -5,12 +5,12 @@
 .panorama:focus-visible{outline-offset:-4px}
 .canvas{flex:none;position:relative;width:max(100%,min(149svh,298vw));aspect-ratio:16/9;pointer-events:none}
 .canvas img{width:100%;height:auto}
-.clear-sky{position:absolute;inset:9% 34% 65% 37%;background-image:url(../assets/trip.png);background-size:345% 384.6154%;background-position:15% 12.16216%;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 92%,transparent),linear-gradient(transparent,#000 12%,#000 97%,transparent);mask-composite:intersect}
+.clear-sky{position:absolute;inset:9% 34% 65% 37%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 92%,transparent),linear-gradient(transparent,#000 12%,#000 97%,transparent);mask-composite:intersect}
 #departure .bar{padding-block:clamp(18px,3.15svh,42px);text-shadow:0 1px 10px #0a497866}
 .sky-title{position:absolute;left:50%;top:22.5%;transform:translate(-50%,-50%);width:min(600px,91vw);text-align:center;pointer-events:none;mix-blend-mode:screen}
 .sky-title h1{margin:0 auto;line-height:1}
 /* Original two Chinese lines and English lettering, from (1520,245) to (2464,749). */
-.display-title{display:block;margin:auto;aspect-ratio:944/504;width:min(26vw,42svh,585px);background:url(../assets/trip.png) 52.4862% 14.7947%/406.7797% auto no-repeat;filter:grayscale(1) brightness(.74) contrast(3.8)}
+.display-title{display:block;margin:auto;aspect-ratio:944/504;width:min(26vw,42svh,585px);background:url(../assets/trip-title.webp) center/100% 100% no-repeat;filter:grayscale(1) brightness(.74) contrast(3.8)}
 .bottom-line{display:flex;justify-content:center;align-items:end;position:absolute;bottom:0;width:100%;padding:6.5svh var(--gutter) clamp(26px,3.8svh,48px);background:linear-gradient(transparent,#0828446b 78%,#07223a8c);pointer-events:none;z-index:2}
 .bottom-line>*{pointer-events:auto;display:inline-flex;align-items:center;gap:11px;text-shadow:0 1px 8px #0d3252;min-height:42px;font-size:14px;letter-spacing:.16em}
 .bottom-line .icon{width:17px;height:17px;filter:drop-shadow(0 1px 4px #163a54)}
@@ -24,7 +24,7 @@
 #poster{background:transparent;color:white;width:min(96vw,148svh);max-height:95svh;padding:0;border:0;box-shadow:none}
 #poster::backdrop{background:#041523ea}
 #poster .close{position:fixed;top:1.5svh;right:2vw;display:grid;place-items:center;border-radius:50%;background:#143b5cba;color:white}
-#poster img{max-height:82svh;object-fit:contain;width:100%}
+#poster img{height:auto;background:center/contain no-repeat;max-height:82svh;object-fit:contain;width:100%}
 #poster figcaption{text-align:center;line-height:2;font-size:14px;padding:14px 0}
 #poster figcaption a{text-decoration:underline;text-underline-offset:.3em}
 .pan-control{position:absolute;bottom:max(86px,9.6%);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:12px;letter-spacing:.14em;color:white;text-shadow:0 1px 3px #124575,0 1px 7px #124575;z-index:2}
@@ -60,3 +60,7 @@
 .pan-control button:disabled{opacity:.3;cursor:default}
 .show-poster{text-decoration:underline;text-underline-offset:.2em}
 @media(max-height:430px){.pan-control{bottom:48px}}
+
+.canvas picture{display:block}
+.clear-sky img{position:absolute;max-width:none;width:345%;height:384.6154%;left:-36.75%;top:-34.6154%}
+.cover-pending .study-strip::before{background-image:none}
