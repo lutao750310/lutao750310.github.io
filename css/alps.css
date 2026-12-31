@@ -1,0 +1,62 @@
+/* The study illustrations have their own paper background, including in night mode. */
+.reader .copy > header h1 { font-size: clamp(21px, 6.55vw, 42px) }
+.alps { letter-spacing: normal; font: 15px/1.6 var(--sans) }
+.alps [hidden] { display: none !important }
+figure.alps { margin: 2em 0; break-inside: avoid }
+.alps .pan :is(img,svg) { display: block; width: 100%; height: auto; margin: 0; border-radius: 10px }
+.alps:has(.enlarge:not([hidden])) .pan { cursor: zoom-in }
+.alps :is(figcaption,.switch,.toolbar) { display: flex; align-items: center; gap: 12px }
+.alps figcaption { align-items: flex-start; color: var(--faint); padding-top: 8px }
+.alps figcaption > span { padding-top: 9px }
+.alps :is(button,input) { min-height: 44px; cursor: pointer; color: var(--ink); font: inherit; font-weight: 600 }
+.alps button { min-width: 44px; white-space: nowrap; border: 1px solid var(--rule); border-radius: 8px; padding: 0 10px }
+.alps .enlarge { flex: none; margin-left: auto; color: var(--blue-mid); border: 0; padding: 0 3px }
+.alps .enlarge span { font-size: 1.25em; vertical-align: -.04em }
+.alps .switch { padding: 10px 2px 6px }
+.alps .switch button { font: 22px/1 sans-serif; background: var(--paper-inset) }
+.alps output { font: bold 19px/1 var(--mono); color: var(--tint) }
+.alps input { flex: 1; margin: 0; min-width: 0; accent-color: var(--tint); touch-action: pan-y }
+.alps .notice { font-size: 14px; color: var(--faint); padding: 4px 0 }
+.alps .target { position: static; cursor: pointer; touch-action: manipulation }
+.alps .target text { pointer-events: none }
+.alps .chosen circle { stroke-width: 2.5 }
+@media (hover:hover) {
+  .alps button:hover { background: var(--wash-sky); color: var(--ink) }
+  .alps .target:not(.chosen):hover circle { stroke: #1b6485; stroke-width: 2 }
+}
+
+dialog.alps {
+  padding: 0; max-width: none; max-height: none; width: min(96vw, 1440px);
+  border: 0; border-radius: 12px;
+  --room: calc(94vh - 64px);
+  --room: calc(94dvh - 64px);
+}
+.alps .toolbar { height: 64px; padding: 0 14px; border-bottom: 1px solid var(--rule) }
+.alps .toolbar strong { margin-right: auto }
+.alps [data-dismiss] { background: var(--ink); color: var(--sheet) }
+dialog.alps .plate { display: flex; flex-direction: column; max-height: var(--room) }
+dialog.alps .pan { overflow: auto; overscroll-behavior: contain; background: #fffdf7 }
+dialog.alps .pan :is(img,svg) { min-width: 760px }
+dialog.alps.whole .pan :is(img,svg) { min-width: 0; max-height: var(--room); object-fit: contain }
+dialog.alps.whole .pan svg { max-height: calc(var(--room) - 120px) }
+dialog.alps :is(.notice,.switch) { padding-inline: 14px; flex: none }
+dialog.alps .notice { padding-bottom: 10px }
+@media (max-width: 620px) {
+  .alps { font-size: 14px }
+  figure.alps { margin: 1.6em -10px }
+  .alps :is(figcaption,.switch,.notice) { padding-inline: 10px }
+  .alps figcaption { gap: 6px; padding-top: 3px }
+  .alps .notice { font-size: 13px }
+  .alps .toolbar { padding-inline: 9px; gap: 6px }
+  .alps .switch { gap: 9px }
+}
+@media (max-height: 480px) {
+  dialog.alps { --room: calc(98vh - 48px) }
+  .alps .toolbar { height: 48px }
+  dialog.alps .switch { padding-block: 0 }
+  dialog.alps .notice { font-size: 12px; padding-block: 2px }
+}
+@media print {
+  dialog.alps, .alps :is(.switch,.enlarge), .alps .pan svg { display: none !important }
+  .alps .pan img[hidden] { display: block !important }
+}

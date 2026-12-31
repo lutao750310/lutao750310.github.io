@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="canonical" href="https://suancheng.si/alps-eddy.html">
+<meta name="description" content="几个低于 1 的 ALPS，让我重查了 141 份扩散 MRI。用交互图了解扩散方向的留一预测。">
+<meta name="referrer" content="no-referrer">
+<title>几个低于 1 的 ALPS，让我重查了 141 份扩散 MRI · 一颗酸橙</title>
+<link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+<link rel="stylesheet" href="./css/common.css">
+<link rel="stylesheet" href="./css/search.css">
+<link rel="stylesheet" href="./css/reader.css"><script src="./js/prefs.js"></script><link rel="stylesheet" href="./css/alps.css"><script defer src="./js/alps.js"></script>
+<script src="./js/search.js" defer></script>
+<script src="./js/site.js" defer></script></head>
+<body class="coast reader " data-version="coast"><svg class="ink-defs" width="0" height="0" aria-hidden="true" focusable="false">
+ <defs>
+  <filter id="pencil-tooth" x="-8%" y="-8%" width="116%" height="116%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="2" seed="7" result="grain"/>
+   <feDisplacementMap in="SourceGraphic" in2="grain" scale="0.95" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+ </defs>
+</svg><div id="start"></div><div class="readline"></div><header class="readbar"><a class="return" href="./index.html#notes"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> 返回目录</a><a class="signature" href="./index.html" aria-label="一颗酸橙，返回首页"><svg viewBox="0 0 60 52" aria-hidden="true" fill="none" class="fruit" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 31C8 15 17 10 26 11C35 8 48 12 48 27C48 42 38 48 28 48C17 48 12 40 10 31" fill="#FF832B"/>
+<path d="M28 10Q32 0 47 2Q42 13 28 10M27 10Q26 4 21 3Q18 8 27 10" fill="currentColor"/>
+<path d="M9.5 26C-1 34 0 39 8 39Q26 38 45 26C59 17 60 12 47 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+<path d="m18 19-2 4M48 35l1 2 3 1-3 1-1 3-1-3-3-1 3-1z" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg><span>Suancheng</span></a><div class="tools"><button class="iconbtn" data-open="search" aria-label="搜索文章" title="搜索文章（/）"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg></button><button class="iconbtn" id="type" title="调整字号" aria-label="调整字号">Aa</button><button class="iconbtn" id="light" aria-label="切换深浅模式" title="切换深浅模式"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a9.3 9.3 0 0 1-11-11A9.3 9.3 0 1 0 21 14Z"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button></div></header>
+
+ <main class="reading">
+ <article class="copy">
+ <header><p class="byline"><span>研究　/　论文开发日志</span><time>2026.12.31</time> 约 6 分钟<svg class="postmark" viewBox="0 0 142 49" fill="none" aria-hidden="true">
+ <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+  <g stroke-width="1.4" opacity=".75" transform="rotate(-9 90 25)">
+   <path d="M3 17C24 10 29 28 50 20S74 19 85 21M7 24C29 17 32 35 52 27S75 26 84 28M12 31C34 24 36 42 55 34S72 33 82 35"/>
+   <path d="M85 9C99 0 117 9 118 23S104 47 91 43C81 40 77 34 78 22C79 17 81 13 85 9Z" fill="var(--sheet)"/>
+   <circle cx="98" cy="24.8" r="16.5" stroke-dasharray="2 3"/>
+  </g>
+  <path d="M81 33L94 29L99 38L127 6Z" class="wash-citrus"/>
+  <path d="M76 24L127 6L95 30L99 38L90 28Z" fill="var(--sheet)" stroke-width="1.8"/>
+  <path d="M76 24L127 6L90 28Z" class="wash-sky" stroke-width="1.4"/>
+  <path d="M94 27L127 6L99 38L95 30L88 34Z" fill="var(--spot-citrus)" stroke-width="1.6"/>
+  <path d="M131 23L132 27L136 28L132 29L131 33L130 29L126 28L130 27Z" class="line-citrus" stroke-width="1.4"/>
+ </g>
+</svg></p><h1>几个低于 1 的 ALPS，<br>让我重查了 141 份扩散 MRI</h1><details class="shorttoc"><summary>本文目录</summary><nav><a href="#s1"><span aria-hidden="true">01</span>先把一个比值拆开</a><a href="#s2"><span aria-hidden="true">02</span>有 54 份记录，头动小得出奇</a><a href="#s3"><span aria-hidden="true">03</span>先试 7 例的时候，我很想把新方法用到所有人身上</a><a href="#s4"><span aria-hidden="true">04</span>跑完 141 例，我决定停在这里</a></nav></details></header>
+ <p>准备组会的时候，我盯着 ALPS 的散点图看了好一会儿。图上有些点低于 1，还有几个落在 0.9 附近。我当时的第一反应是，取样的小圆球是不是画偏了？</p>
+<figure class="alps" data-title="ALPS 分布">
+  <div class="home"><div class="plate">
+    <div class="pan">
+      <img src="./assets/alps-00.png" alt="141 份扫描中，133 份有双侧 ALPS 原始测量值。21 人低于 1，其中 3 人低于 0.9。" width="1440" height="850">
+
+    </div>
+
+  </div></div>
+  <figcaption><span>141 份扫描中，133 份有双侧 ALPS 原始测量值。21 人低于 1，其中 3 人低于 0.9。</span>
+    <button hidden type="button" class="enlarge" aria-label="放大查看ALPS 分布">放大看图 <span aria-hidden="true">⤢</span></button>
+  </figcaption>
+</figure>
+<p>ALPS 是一个比值。我在两类白质纤维所在的区域取样，把左右方向的扩散和另外两个方向的扩散作比较。分子偏小或者分母偏大，都能把它拉到 1 以下。单凭这个数字，我还不知道该去查哪儿。</p>
+<p>后来，最费时间的事情变成了弄清楚，<strong>如果把信号里可疑的部分处理得更好，我对出生胎龄的判断会不会跟着变？</strong></p>
+<h2 id="s1">先把一个比值拆开</h2>
+<p>我把最靠下的三个点找出来，对着原始影像、彩色 FA 图和取样位置逐个看。有一例，联合纤维区上下方向的扩散分量 Dzz 偏高。另一例更突出的是左右方向的扩散偏低。同样是一个很低的比值，往下查，问题已经分成了两种。</p>
+<p>第一例的张量拟合误差也偏高。我把 32 个扩散方向依次拿掉一个，每次都重新拟合，看哪个方向对结果影响最大。第 15 和第 18 个方向格外显眼。原来的异常检测却没有把相关层面都找出来。</p>
+<p>这时候我想知道，如果只盯着 ALPS 最低的几个人，会不会漏掉别的质量问题？</p>
+<h2 id="s2">有 54 份记录，头动小得出奇</h2>
+<p>翻完本地 141 份扩散 MRI 的运动参数，我发现其中 54 份有一个共同点。32 个扩散方向之间一共有 31 次相邻位移，连最大的一次都不到 0.001 毫米。</p>
+<p>看到这个数，我反而开始怀疑，软件到底有没有估计出运动。记录里接近零，离证明婴儿真的没动还差得很远。</p>
+<p>我保留了原始影像、脑掩膜和取样位置，把 FSL EDDY 估计模型超参数的选项从 <code>CV</code> 换成 <code>CC</code>。这就是后面实验里一直叫的 B 方案。</p>
+<figure class="alps" data-title="运动记录">
+  <div class="home"><div class="plate">
+    <div class="pan">
+      <img src="./assets/alps-01.png" alt="同一批 54 份扫描，历史 CV 的相邻位移估计接近零，改用 CC 后随采集次序波动。" width="1440" height="966">
+
+    </div>
+
+  </div></div>
+  <figcaption><span>同一批 54 份扫描，历史 CV 的相邻位移估计接近零，改用 CC 后随采集次序波动。</span>
+    <button hidden type="button" class="enlarge" aria-label="放大查看运动记录">放大看图 <span aria-hidden="true">⤢</span></button>
+  </figcaption>
+</figure>
+<p>怎么判断换得有没有用？我每次留出一个扩散方向，用其余方向拟合张量，再预测刚刚留出的信号。预测越接近实际观测，说明这些方向的信号越能被同一个张量解释。</p>
+<figure class="alps" data-title="留一预测">
+  <div class="home"><div class="plate">
+    <div class="pan">
+      <img src="./assets/alps-02.png" alt="用其余 31 个扩散方向和 b0 拟合张量，再比较留出方向的预测与实测信号。" width="1440" height="1040">
+      <template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520" aria-label="用 31 个扩散方向和 b0 拟合张量，预测第 15 个方向的信号，与实测值比较。每个方向依次留出。" role="img" id="chart2" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif"><title>用 31 个扩散方向和 b0 拟合张量，预测第 15 个方向的信号，与实测值比较。每个方向依次留出。</title><rect x="0.7" y="0.7" width="718.6" height="518.6" rx="10" fill="#fffdf7" stroke="#dfdfd3"/><text x="33" y="38" text-anchor="start" font-size="16" fill="#c34e18" font-weight="650" >图 02　 /　 留一预测</text><line x1="193" y1="32" x2="610" y2="32" stroke="#cdd9d8" stroke-width="1" /><g transform="translate(670 42) rotate(19)"><path d="M-26 0 C-26 31 23 36 26 0Z" stroke="#c34e18" stroke-width="1.6" fill="#ffce80" stroke-linejoin="round" stroke-linecap="round" /><path d="M-22 2 C-19 28 20 27 22 2Z" stroke="#fffdf7" stroke-width="2" fill="#f59a43" stroke-linejoin="round" stroke-linecap="round" /><line x1="0" y1="0" x2="-18" y2="11" stroke="#fffdf7" stroke-width="2" /><line x1="0" y1="0" x2="-10" y2="18" stroke="#fffdf7" stroke-width="2" /><line x1="0" y1="0" x2="0" y2="20" stroke="#fffdf7" stroke-width="2" /><line x1="0" y1="0" x2="10" y2="18" stroke="#fffdf7" stroke-width="2" /><line x1="0" y1="0" x2="18" y2="11" stroke="#fffdf7" stroke-width="2" /><path d="M-8 -6Q-7 -26 18 -23Q16 -6 -8 -6" stroke="#277969" stroke-width="1" fill="#8ec5a8" stroke-linejoin="round" stroke-linecap="round" /><path d="M-15 -4Q-3 -9 9 -17" stroke="#277969" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" /></g><text x="32" y="84" text-anchor="start" font-size="27" fill="#143650" font-weight="700" font-family="Noto Serif CJK SC, Songti SC, STSong, serif">留出一个方向，看看模型能不能猜中</text><text x="34" y="124" text-anchor="start" font-size="18" fill="#4c6472" font-weight="400" >以 32 个扩散方向为例，每个圆点代表一次采集。</text><g class="target " data-direction="1" transform="translate(65 168)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >1</text></g><g class="target " data-direction="2" transform="translate(104.3 168)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >2</text></g><g class="target " data-direction="3" transform="translate(143.6 168)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >3</text></g><g class="target " data-direction="4" transform="translate(182.89999999999998 168)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >4</text></g><g class="target " data-direction="5" transform="translate(222.2 168)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >5</text></g><g class="target " data-direction="6" transform="translate(261.5 168)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >6</text></g><g class="target " data-direction="7" transform="translate(300.79999999999995 168)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >7</text></g><g class="target " data-direction="8" transform="translate(340.09999999999997 168)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >8</text></g><g class="target " data-direction="9" transform="translate(379.4 168)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >9</text></g><g class="target " data-direction="10" transform="translate(418.7 168)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >10</text></g><g class="target " data-direction="11" transform="translate(458 168)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >11</text></g><g class="target " data-direction="12" transform="translate(497.29999999999995 168)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >12</text></g><g class="target " data-direction="13" transform="translate(536.5999999999999 168)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >13</text></g><g class="target " data-direction="14" transform="translate(575.9 168)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >14</text></g><g class="target chosen" data-direction="15" transform="translate(615.1999999999999 168)"><circle cx="0" cy="0" r="16" fill="#c34e18" stroke="#c34e18" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="white" font-weight="600" >15</text></g><g class="target " data-direction="16" transform="translate(654.5 168)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >16</text></g><g class="target " data-direction="17" transform="translate(65 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >17</text></g><g class="target " data-direction="18" transform="translate(104.3 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >18</text></g><g class="target " data-direction="19" transform="translate(143.6 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >19</text></g><g class="target " data-direction="20" transform="translate(182.89999999999998 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >20</text></g><g class="target " data-direction="21" transform="translate(222.2 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >21</text></g><g class="target " data-direction="22" transform="translate(261.5 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >22</text></g><g class="target " data-direction="23" transform="translate(300.79999999999995 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >23</text></g><g class="target " data-direction="24" transform="translate(340.09999999999997 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >24</text></g><g class="target " data-direction="25" transform="translate(379.4 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >25</text></g><g class="target " data-direction="26" transform="translate(418.7 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >26</text></g><g class="target " data-direction="27" transform="translate(458 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >27</text></g><g class="target " data-direction="28" transform="translate(497.29999999999995 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >28</text></g><g class="target " data-direction="29" transform="translate(536.5999999999999 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >29</text></g><g class="target " data-direction="30" transform="translate(575.9 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >30</text></g><g class="target " data-direction="31" transform="translate(615.1999999999999 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >31</text></g><g class="target " data-direction="32" transform="translate(654.5 213)"><circle cx="0" cy="0" r="16" fill="#e6f2f3" stroke="#a4c7d1" stroke-width="1.1"/><text x="0" y="5.7" text-anchor="middle" font-size="15.5" fill="#1b6485" font-weight="600" >32</text></g><circle cx="416" cy="258" r="5" fill="#c34e18" stroke="none" stroke-width="0"/><text x="429" y="264" text-anchor="start" font-size="16" fill="#143650" font-weight="400" >留出</text><text x="469" y="264" text-anchor="start" font-size="17" fill="#c34e18" font-weight="700" id="hold">D15</text><circle cx="192" cy="258" r="5" fill="#1b6485" stroke="none" stroke-width="0"/><text x="205" y="264" text-anchor="start" font-size="16" fill="#143650" font-weight="400" >参与拟合</text><line x1="34" y1="288" x2="686" y2="288" stroke="#cdd9d8" stroke-width="1" /><path d="M207 356h57m-11 -7l11 7l-11 7" stroke="#4c6472" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round" /><path d="M440 356h57m-11 -7l11 7l-11 7" stroke="#4c6472" stroke-width="1.9" fill="none" stroke-linejoin="round" stroke-linecap="round" /><g transform="translate(117 353) rotate(-32)"><ellipse rx="57" ry="30" fill="#d8eef1" stroke="#1b6485" stroke-width="2"/><ellipse cx="-36" rx="11" ry="23" fill="none" stroke="#1b6485" stroke-width="1.3"/><ellipse cx="0" rx="17" ry="30" fill="none" stroke="#1b6485" stroke-width="1.3"/><ellipse cx="36" rx="11" ry="23" fill="none" stroke="#1b6485" stroke-width="1.3"/><ellipse rx="57" ry="9.5" stroke="#1b6485" stroke-width="1.2" fill="none"/><line x1="-68" y1="0" x2="68" y2="0" stroke="#1b6485" stroke-width="1.2" /><line x1="0" y1="-39" x2="0" y2="39" stroke="#1b6485" stroke-width="1.2" /><circle cx="0" cy="0" r="3" fill="#1b6485" stroke="none" stroke-width="0"/></g><text x="117" y="426" text-anchor="middle" font-size="18" fill="#143650" font-weight="650" >用其余 31 个方向</text><text x="117" y="452" text-anchor="middle" font-size="16" fill="#4c6472" font-weight="400" >和 b0 拟合张量</text><path d="M306 382h94m-83 8v-73" stroke="#4c6472" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round" /><path d="M321 370Q355 361 379 329T402 324" stroke="#1b6485" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" /><line x1="371" y1="337" x2="371" y2="382" stroke="#c34e18" stroke-width="1.7" stroke-dasharray="6 6"/><circle cx="371" cy="338" r="6.3" fill="#fffdf7" stroke="#c34e18" stroke-width="2.5"/><text x="354" y="426" text-anchor="middle" font-size="18" fill="#143650" font-weight="650" >预测信号</text><text x="354" y="452" text-anchor="middle" font-size="16" fill="#4c6472" font-weight="400" >只预测留出的方向</text><line x1="537" y1="383" x2="647" y2="383" stroke="#4c6472" stroke-width="1.5" /><line x1="556" y1="321" x2="556" y2="382" stroke="#1b6485" stroke-width="16" /><line x1="604" y1="351" x2="604" y2="382" stroke="#c34e18" stroke-width="16" /><line x1="556" y1="321" x2="640" y2="321" stroke="#1b6485" stroke-width="1.5" stroke-dasharray="6 6"/><line x1="604" y1="351" x2="640" y2="351" stroke="#c34e18" stroke-width="1.5" stroke-dasharray="6 6"/><path d="M631 321h9m-5 0v30m-4 0h9" stroke="#143650" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="590" y="426" text-anchor="middle" font-size="18" fill="#143650" font-weight="650" >比较预测与实测</text><text x="590" y="452" text-anchor="middle" font-size="16" fill="#4c6472" font-weight="400" >记录预测误差</text><text x="360" y="498" text-anchor="middle" font-size="16" fill="#4c6472" font-weight="400" >依次轮换，32 个方向各做一次。图中高度仅示意步骤。</text></svg></template>
+    </div>
+    <div class="switch" hidden>
+  <button type="button" aria-label="上一个方向" data-shift="-1">←</button>
+  <output for="direction" aria-live="polite">D15</output>
+  <input id="direction" type="range" min="1" max="32" step="1" value="15" aria-label="留出方向">
+  <button type="button" aria-label="下一个方向" data-shift="1">→</button>
+</div>
+<div class="notice">预测与实测的高度仅作流程示意，不代表测量值。</div>
+  </div></div>
+  <figcaption><span>用其余 31 个扩散方向和 b0 拟合张量，再比较留出方向的预测与实测信号。</span>
+    <button hidden type="button" class="enlarge" aria-label="放大查看留一预测">放大看图 <span aria-hidden="true">⤢</span></button>
+  </figcaption>
+</figure>
+<p>先试了 5 份运动记录近乎不变的数据，之后又查了余下的 49 份。后面这 49 份的脑室旁白质预测误差全部下降，降幅中位数为 5.27%。可在另外 87 份原本有明显参数变化的数据里，43 份误差下降，44 份上升。</p>
+<p>这个结果让我决定，后面的每一次尝试，都得看看原本表现正常的影像会发生什么。</p>
+<h2 id="s3">先试 7 例的时候，我很想把新方法用到所有人身上</h2>
+<p>回到那几个低值。我在 B 方案上试了平方偏差检测。一个方向在某一层被标记，就只在这一层拟合张量时去掉它，其他层仍保留这个方向。</p>
+<p>先试 3 例低值和 4 例对照。把 B 方案、4σ 剔除和 3σ 剔除放在一起，只挑三种方案都没标记的观测来评分。按 4σ 标记剔除后，3 例低值的 ALPS 区预测误差分别下降了 6.2%、9.9% 和 13.5%。4 例对照的变化都在 ±0.05% 以内。</p>
+<p>我又给每个人做了 1,000 次随机剔除。每层删掉同样多的观测，只打乱方向编号。能达到原来降幅的，三人分别只有 1 次、0 次和 0 次。</p>
+<p>看起来很有说服力。可我换了一个评分范围，把只被更容易触发的 3σ 标记的观测也放回去，前两例的降幅就缩小到了 2.1% 和 1.0%。</p>
+<figure class="alps" data-title="评分范围">
+  <div class="home"><div class="plate">
+    <div class="pan">
+      <img src="./assets/alps-03.png" alt="同样按 4σ 剔除，扩大评分范围后，三例的预测误差降幅分别从 6.15%、9.90%、13.47% 变为 2.11%、0.97%、12.17%。" width="1440" height="952">
+
+    </div>
+
+  </div></div>
+  <figcaption><span>同样按 4σ 剔除，扩大评分范围后，三例的预测误差降幅分别从 6.15%、9.90%、13.47% 变为 2.11%、0.97%、12.17%。</span>
+    <button hidden type="button" class="enlarge" aria-label="放大查看评分范围">放大看图 <span aria-hidden="true">⤢</span></button>
+  </figcaption>
+</figure>
+<p><strong>原来，删掉哪些数据会影响答案，拿哪些数据给方法打分也会。</strong></p>
+<h2 id="s4">跑完 141 例，我决定停在这里</h2>
+<p>把标记阈值从 4σ 降到 3σ，最极端的切片从 32 个方向只剩下 2 个。共有 7 人的部分取样层不足 7 个方向，没法再按同样的方法留出一个方向做预测。原本有双侧 ALPS 的 133 人，能参与三法同范围比较的还剩 128 人。</p>
+<p>所以我又单独做了一次比较。保留原来的取样范围和全部 133 人，只看 B 方案和 4σ 剔除。</p>
+<p>其中 8 人的 ALPS 区预测误差下降了至少 5%，没有人上升到这个幅度。把 133 人各自的变化排好序，正中间那个数是 <strong>0.00%</strong>。</p>
+<p>最后，我打开了最开始那张散点图对应的统计表。校正扫描时周龄、性别和颅内容积后，ALPS 与出生胎龄的偏相关系数，从 B 方案的 <strong>−0.09268</strong> 变成了 <strong>−0.09195</strong>。两者相差约 0.00073，配对重抽样的 95% 区间为 −0.0213 至 +0.0222。按出生胎龄分成四组，结论也没变。</p>
+<figure class="alps" data-title="回归线">
+  <div class="home"><div class="plate">
+    <div class="pan">
+      <img src="./assets/alps-04.png" alt="同一批 133 人，两种处理下 ALPS 对出生胎龄的校正回归线几乎重叠。" width="1440" height="1028">
+
+    </div>
+
+  </div></div>
+  <figcaption><span>同一批 133 人，两种处理下 ALPS 对出生胎龄的校正回归线几乎重叠。</span>
+    <button hidden type="button" class="enlarge" aria-label="放大查看回归线">放大看图 <span aria-hidden="true">⤢</span></button>
+  </figcaption>
+</figure>
+<p>我打算保留 B 方案，把 4σ 剔除放进论文的敏感性分析里。对个别影像，继续核查异常方向有价值。对这篇论文，我已经有足够的理由停下调整阈值的工作。</p>
+<p>这批数据里，我们没有观察到 ALPS 与出生胎龄之间明确的关联。这个结论有它的范围。我们比较的是不同婴儿在相近扫描周龄下的影像。它回答不了同一个婴儿的 ALPS 会怎样变化，也不能据此判断类淋巴功能是否随发育改变。</p>
+<p>下次再看到散点图上一个扎眼的点，我想先把它留下来。要是当初把那些低于 1 的值直接删掉，我大概就不会去翻那 54 份头动记录了。</p>
+<dialog id="alps-viewer" class="alps" aria-labelledby="alps-heading">
+  <div class="toolbar"><strong id="alps-heading"></strong>
+    <button type="button" data-fit>查看整图</button>
+    <button type="button" data-dismiss autofocus>关闭 <span aria-hidden="true">×</span></button>
+  </div>
+  <div class="host"></div>
+</dialog><div class="fin" aria-hidden="true"><svg class="fin-sketch hand-sketch" viewBox="0 0 108 28" fill="none" aria-hidden="true">
+ <circle class="spot-citrus" cx="54" cy="14.5" r="5.2" opacity=".85"/>
+ <path class="line-fine" d="M8 15.2C22 14.4 34 14.6 43 14.8M65 14.8C74 14.6 86 14.4 100 15.2" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity=".55"/>
+ <path class="line-ink" d="M54 9.2C57 9.1 59.4 11.5 59.3 14.5C59.2 17.5 56.8 19.8 53.8 19.8C50.8 19.8 48.6 17.4 48.7 14.4C48.8 11.4 51.1 9.3 54 9.2Z" stroke="currentColor" stroke-width="1.45"/>
+ <path class="line-ink" d="M54 9C55 5.8 58 4.2 61.2 5C59.5 7.6 56.8 8.9 54 9Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+ <path class="line-citrus" d="M35 11.5L35.8 13.8L38 14.6L35.8 15.4L35 17.7L34.2 15.4L32 14.6L34.2 13.8Z" stroke-width="1.15" stroke-linejoin="round"/>
+ <path class="line-citrus" d="M73 11.5L73.8 13.8L76 14.6L73.8 15.4L73 17.7L72.2 15.4L70 14.6L72.2 13.8Z" stroke-width="1.15" stroke-linejoin="round"/>
+</svg></div><a class="nextread" href="./first-note.html?from=coast"><div><small>下一篇　/　建站手记 </small><strong>域名买好了，网页放在哪儿？</strong></div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></article>
+ <nav class="end-nav" aria-label="读完本文"><a class="return" href="./index.html#notes"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> 返回目录</a><a href="#start">回到开头 ↑</a></nav>
+ <aside class="outline"><nav aria-label="本文目录"><small>本文目录</small><a href="#s1"><span aria-hidden="true">01</span>先把一个比值拆开</a><a href="#s2"><span aria-hidden="true">02</span>有 54 份记录，头动小得出奇</a><a href="#s3"><span aria-hidden="true">03</span>先试 7 例的时候，我很想把新方法用到所有人身上</a><a href="#s4"><span aria-hidden="true">04</span>跑完 141 例，我决定停在这里</a></nav></aside>
+ </main><footer class="foot"><span>© 2026　Suancheng</span><div><button data-open="about">关于本站</button></div></footer><dialog id="search" aria-label="全文搜索"><button class="iconbtn close" aria-label="关闭" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 19 19M5 19 19 5"/></svg></button><form role="search"><label for="find">搜索手记与专题</label>
+ <div class="searchbox"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" maxlength="160" id="find" placeholder="试试「域名」或「DNSSEC」" /></div></form>
+ <div class="results-info" aria-live="polite"></div><div class="results"><a data-slug="alps-eddy" href="./alps-eddy.html?from=coast"><span><small>研究 / 论文开发日志</small>几个低于 1 的 ALPS，让我重查了 141 份扩散 MRI</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5m-12 0h12v12"/></svg></a><a data-slug="first-note" href="./first-note.html?from=coast"><span><small>编程 / 建站手记</small>域名买好了，网页放在哪儿？</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5m-12 0h12v12"/></svg></a><a data-slug="_learn" href="./learn.html?from=coast"><span><small>建站学习</small>一座网站是怎样建起来的？</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5m-12 0h12v12"/></svg></a></div>
+ <div class="search-empty" hidden><svg class="citrus-guide" viewBox="0 0 112 112" fill="none" stroke="#163e60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <ellipse cx="51" cy="101" rx="42" ry="4" stroke="none" fill="#6e9aba" opacity=".25"/>
+  <path fill="#163e60" d="M37 83Q30 90 28 97Q34 103 45 90ZM66 89Q84 104 88 86Q83 81 75 84Z"/>
+  <path fill="#347daf" d="M29 48Q12 44 10 58L6 79Q5 89 20 90L37 89 42 51Z"/>
+  <path fill="#75b6d8" d="M9 63Q24 62 21 71L18 83H6ZM12 48Q13 40 22 41L39 45 35 59 17 57Q10 56 12 48Z"/>
+  <path stroke-width="2" d="M15 54q9-1 6-7-3-4-5 2M9 71h9"/>
+  <path fill="#fffdf5" d="M33 76Q25 72 14 78L22 82 16 88Q27 91 40 80Z"/>
+  <path fill="#ff903e" d="M80 68Q88 66 93 58Q100 51 102 61Q102 72 85 80Z"/>
+  <path fill="#ffca65" d="M52 25C72 21 91 33 92 56C94 79 83 91 60 92C37 96 21 82 22 61C22 40 35 28 52 25Z"/>
+  <path fill="#ff903e" stroke="none" d="M55 26C37 34 34 58 49 69Q65 83 90 61C90 81 76 91 55 91C15 93 12 36 55 26Z"/>
+  <path stroke="#fffdf5" stroke-width="4.4" d="M35 45Q38 37 45 35"/>
+  <path fill="#8bc980" d="M52 24Q33 23 29 7Q47 4 52 24Z"/>
+  <path fill="#58aa87" d="M53 24Q54 6 82 8Q76 24 53 24Z"/>
+  <path stroke-width="2.2" d="M53 27Q54 20 68 14M46 26Q51 29 58 26"/>
+  <path fill="#fffdf5" d="M24 67Q45 87 88 73Q84 87 54 87Q29 85 24 75Z"/>
+  <path stroke="#347daf" stroke-width="2" d="M33 77Q53 87 81 79"/>
+  <path fill="#ff903e" d="M29 66C38 58 48 64 47 75C46 86 31 81 27 75"/>
+  <ellipse cx="56" cy="53" rx="3.5" ry="5.4" fill="#163e60" stroke="none"/>
+  <ellipse cx="80" cy="50" rx="3.4" ry="5" fill="#163e60" stroke="none"/>
+  <circle cx="57" cy="51" r="1.2" stroke="none" fill="#fffdf5"/><circle cx="81" cy="48" r="1.2" stroke="none" fill="#fffdf5"/>
+  <path fill="#eb6428" d="M63 59 74 58Q72 69 67 65Z" stroke-width="2.2"/>
+  <path d="m48 61 5-1m29-2 4-1" stroke="#ef7544" stroke-width="4"/>
+  <circle cx="28" cy="56" r="1.3" stroke="none" fill="#eb6428"/><circle cx="32" cy="59" r="1.1" stroke="none" fill="#eb6428"/><circle cx="34" cy="54" r="1.2" stroke="none" fill="#eb6428"/>
+  <path transform="translate(97 32) scale(1.1)" fill="#ffca65" stroke="#eb6428" stroke-width="1.6" d="M0-7Q1-1 6 0Q1 1 0 7Q-1 1-6 0Q-1-1 0-7Z"/>
+</svg><p>换个短一点的关键词，或试试「建站」。</p></div></dialog>
+ <dialog id="about" aria-label="关于一颗酸橙"><button class="iconbtn close" aria-label="关闭" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 19 19M5 19 19 5"/></svg></button>
+ <div class="about-title"><svg class="citrus-guide" viewBox="0 0 112 112" fill="none" stroke="#163e60" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <ellipse cx="51" cy="101" rx="42" ry="4" stroke="none" fill="#6e9aba" opacity=".25"/>
+  <path fill="#163e60" d="M37 83Q30 90 28 97Q34 103 45 90ZM66 89Q84 104 88 86Q83 81 75 84Z"/>
+  <path fill="#347daf" d="M29 48Q12 44 10 58L6 79Q5 89 20 90L37 89 42 51Z"/>
+  <path fill="#75b6d8" d="M9 63Q24 62 21 71L18 83H6ZM12 48Q13 40 22 41L39 45 35 59 17 57Q10 56 12 48Z"/>
+  <path stroke-width="2" d="M15 54q9-1 6-7-3-4-5 2M9 71h9"/>
+  <path fill="#fffdf5" d="M33 76Q25 72 14 78L22 82 16 88Q27 91 40 80Z"/>
+  <path fill="#ff903e" d="M80 68Q88 66 93 58Q100 51 102 61Q102 72 85 80Z"/>
+  <path fill="#ffca65" d="M52 25C72 21 91 33 92 56C94 79 83 91 60 92C37 96 21 82 22 61C22 40 35 28 52 25Z"/>
+  <path fill="#ff903e" stroke="none" d="M55 26C37 34 34 58 49 69Q65 83 90 61C90 81 76 91 55 91C15 93 12 36 55 26Z"/>
+  <path stroke="#fffdf5" stroke-width="4.4" d="M35 45Q38 37 45 35"/>
+  <path fill="#8bc980" d="M52 24Q33 23 29 7Q47 4 52 24Z"/>
+  <path fill="#58aa87" d="M53 24Q54 6 82 8Q76 24 53 24Z"/>
+  <path stroke-width="2.2" d="M53 27Q54 20 68 14M46 26Q51 29 58 26"/>
+  <path fill="#fffdf5" d="M24 67Q45 87 88 73Q84 87 54 87Q29 85 24 75Z"/>
+  <path stroke="#347daf" stroke-width="2" d="M33 77Q53 87 81 79"/>
+  <path fill="#ff903e" d="M29 66C38 58 48 64 47 75C46 86 31 81 27 75"/>
+  <ellipse cx="56" cy="53" rx="3.5" ry="5.4" fill="#163e60" stroke="none"/>
+  <ellipse cx="80" cy="50" rx="3.4" ry="5" fill="#163e60" stroke="none"/>
+  <circle cx="57" cy="51" r="1.2" stroke="none" fill="#fffdf5"/><circle cx="81" cy="48" r="1.2" stroke="none" fill="#fffdf5"/>
+  <path fill="#eb6428" d="M63 59 74 58Q72 69 67 65Z" stroke-width="2.2"/>
+  <path d="m48 61 5-1m29-2 4-1" stroke="#ef7544" stroke-width="4"/>
+  <circle cx="28" cy="56" r="1.3" stroke="none" fill="#eb6428"/><circle cx="32" cy="59" r="1.1" stroke="none" fill="#eb6428"/><circle cx="34" cy="54" r="1.2" stroke="none" fill="#eb6428"/>
+  <path transform="translate(97 32) scale(1.1)" fill="#ffca65" stroke="#eb6428" stroke-width="1.6" d="M0-7Q1-1 6 0Q1 1 0 7Q-1 1-6 0Q-1-1 0-7Z"/>
+</svg><div><h2>一颗酸橙</h2><span lang="en">Suancheng</span></div></div>
+ <p>我是 Suancheng，在这里整理医学影像和编程笔记，也给短篇故事、分镜和照片留了位置。</p>
+ <p>站名取自《明日方舟》的夏日故事《直到大地变成一颗酸橙》。</p>
+ <nav class="about-topics" aria-label="按主题阅读"><a href="./index.html#research">研究</a><a href="./index.html#code">编程</a><a href="./index.html#stories">故事</a><a href="./index.html#life">生活</a><a class="study-link" href="./learn.html?from=coast">建站学习</a></nav>
+ <details class="credits"><summary>影像与字体</summary><p>首页原画和题字出自《明日方舟》活动「直到大地变成一颗酸橙」，相关权利归原权利人所有。</p><p>专题与目录的海岸水彩由 OpenAI 图像工具生成。主题插图与酸橙旅人采用原创 SVG 矢量绘制。</p><p>排版采用开源字体，<a href="./fonts/credits.txt">查看字体说明</a>。</p></details>
+ </dialog>
+ <dialog id="menu" aria-label="菜单"><button class="iconbtn close" aria-label="关闭" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 19 19M5 19 19 5"/></svg></button><nav><a href="./index.html">首页</a><a href="./index.html#research">研究</a><a href="./index.html#code">编程</a><a href="./index.html#stories">故事</a><a href="./index.html#life">生活</a><a class="study-link" href="./learn.html?from=coast">建站学习</a><button data-open="about">关于</button><button data-open="search">搜索</button></nav></dialog></body></html>
